@@ -1,59 +1,53 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ad Performance</title>
-<meta name="description" content="Paid ad results: spend, results, cost per result, ROAS and more.">
+<title>Ad Results</title>
+<meta name="description" content="Paid ad results: spend, results, cost per result, ROAS, daily trend and campaign breakdown.">
 <style>
-body{margin:0;min-height:100vh;background:linear-gradient(180deg,#36363B,#282830) fixed;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;padding:32px 24px 48px}
-.top{max-width:1180px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.top a{color:#a9a9b3;font-size:14px;text-decoration:none}.top a:hover{color:#f2f2f4}
-.cta{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,#f0d27f,#e9c46a);color:#26262b!important;font-weight:600;font-size:15px}
-.bottom{max-width:1180px;margin:8px auto 0;display:flex;justify-content:flex-end}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#f3f1ed,#e3e0da) fixed;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Inter","Segoe UI",Roboto,sans-serif;padding:32px 24px 56px}
+.top{max-width:1180px;margin:0 auto 40px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top a{color:#7d7972;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}.top a:hover{color:#1c1b19}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;background:#1c1b19;color:#f3f1ed!important;font-weight:500;font-size:14px;text-decoration:none}
+.cta:hover{background:#3a3733}
+.bottom{max-width:1180px;margin:16px auto 0;display:flex;justify-content:flex-end}
 </style></head><body>
-<nav class="top"><a href="https://mettaa.carrd.co">&larr; Back to main site</a></nav>
-<!-- ============================================================
-  Ad Metrics block for Carrd
-  Paste this whole file into a Carrd "Embed" element:
-    Type: Code   ·   Style: Inline
-  ------------------------------------------------------------
-  SETTINGS — edit these four lines
-============================================================ -->
+<nav class="top"><a href="https://mettaa.carrd.co">&larr; Back</a></nav>
 <script>
   window.ADM_CONFIG = {
-    title: "Ad Performance",
-    subtitle: "Results from the paid campaigns we run for local NYC businesses.",
+    title: "Ad Results",
+    subtitle: "A closer look at the paid campaigns I run for local NYC businesses: daily trend, campaign breakdown and the full table.",
     metricsUrl: "",        // paste your Cloudflare Worker URL here to go live, e.g. "https://ad-metrics.yourname.workers.dev"
     refreshMinutes: 15     // how often the page re-checks for fresh numbers
   };
 </script>
 
 <style>
-  .adm{--adm-text:#f2f2f4;--adm-text-2:#a9a9b3;--adm-line:#45454d;--adm-tile:rgba(255,255,255,.04);--adm-tile-b:rgba(255,255,255,.08);--adm-series:#c4952c;--adm-accent:#f0d27f;--adm-good:#0aac23;--adm-bad:#eb6263;
+  .adm{--adm-text:#1c1b19;--adm-text-2:#7d7972;--adm-line:#cfcac2;--adm-tile:#faf9f6;--adm-tile-b:#e2ded7;--adm-series:#a27830;--adm-accent:#a27830;--adm-good:#3f7a4c;--adm-bad:#a8483c;
     color:var(--adm-text);font-family:inherit;max-width:1180px;margin:0 auto;padding:8px 0 24px;text-align:left;line-height:1.4;box-sizing:border-box}
   .adm *,.adm *::before,.adm *::after{box-sizing:border-box}
   .adm-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
-  .adm h2{font-size:clamp(40px,6vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:0 0 14px}
+  .adm h2{font-size:clamp(40px,6vw,72px);font-weight:300;letter-spacing:-.035em;line-height:1;margin:0 0 14px}
   .adm-sub{color:var(--adm-text-2);font-size:18px;margin:0;max-width:520px}
   .adm-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;color:var(--adm-text-2)}
-  .adm-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid var(--adm-tile-b);background:var(--adm-tile);font-size:12px;font-weight:600;color:var(--adm-text)}
+  .adm-badge{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px!important;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid var(--adm-tile-b);background:var(--adm-tile);font-size:12px;font-weight:600;color:var(--adm-text)}
   .adm-dot{width:7px;height:7px;border-radius:50%;background:var(--adm-text-2)}
   .adm-badge.live .adm-dot{background:var(--adm-good);box-shadow:0 0 0 3px rgba(10,172,35,.25)}
   .adm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
-  .adm-tile{background:var(--adm-tile);border:1px solid var(--adm-tile-b);border-radius:16px;padding:16px 18px}
-  .adm-tile .k{font-size:13px;color:var(--adm-text-2);margin-bottom:6px}
-  .adm-tile .v{font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .adm-tile{background:var(--adm-tile);border:1px solid var(--adm-tile-b);border-radius:4px;padding:16px 18px}
+  .adm-tile .k{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--adm-text-2);margin-bottom:6px}
+  .adm-tile .v{font-size:34px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .adm-tile .d{font-size:12px;margin-top:4px;color:var(--adm-text-2)}
   .adm-tile .d .up{color:var(--adm-good)} .adm-tile .d .down{color:var(--adm-bad)}
   .adm-charts{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
-  .adm-card{background:var(--adm-tile);border:1px solid var(--adm-tile-b);border-radius:16px;padding:18px 18px 12px;position:relative;min-width:0}
+  .adm-card{background:var(--adm-tile);border:1px solid var(--adm-tile-b);border-radius:4px;padding:18px 18px 12px;position:relative;min-width:0}
   .adm-card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-  .adm-card-h h3{font-size:15px;font-weight:600;margin:0}
+  .adm-card-h h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;margin:0}
   .adm-seg{display:inline-flex;border:1px solid var(--adm-tile-b);border-radius:999px;padding:2px}
   .adm-seg button{all:unset;cursor:pointer;font-size:12px;padding:5px 11px;border-radius:999px;color:var(--adm-text-2)}
-  .adm-seg button[aria-pressed="true"]{background:rgba(255,255,255,.1);color:var(--adm-text)}
+  .adm-seg button[aria-pressed="true"]{background:#1c1b19;color:#f3f1ed!important;color:var(--adm-text)}
   .adm-seg button:focus-visible,.adm-link:focus-visible{outline:2px solid var(--adm-accent);outline-offset:2px}
   .adm svg{display:block;width:100%;height:auto;overflow:visible}
   .adm-axis{font-size:11px;fill:var(--adm-text-2)}
-  .adm-tip{position:absolute;pointer-events:none;background:#1c1c21;border:1px solid var(--adm-tile-b);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--adm-text);white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  .adm-tip{position:absolute;pointer-events:none;background:#1c1b19;color:#f3f1ed!important;border:1px solid var(--adm-tile-b);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--adm-text);white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2;box-shadow:0 6px 20px rgba(0,0,0,.35)}
   .adm-tip b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
   .adm-link{all:unset;cursor:pointer;font-size:12px;color:var(--adm-text-2);text-decoration:underline;margin-top:6px;display:inline-block}
   .adm table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;font-variant-numeric:tabular-nums}
@@ -177,9 +171,9 @@ body{margin:0;min-height:100vh;background:linear-gradient(180deg,#36363B,#282830
     el("path",{d:d+" L"+x(n-1)+" "+y(0)+" L"+x(0)+" "+y(0)+" Z",fill:"var(--adm-series)",opacity:.12},svg);
     el("path",{d:d,fill:"none",stroke:"var(--adm-series)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},svg);
     var last=pts[n-1], lx=x(n-1), ly=y(last[metric]);
-    el("circle",{cx:lx,cy:ly,r:4.5,fill:"var(--adm-series)",stroke:"#2f2f35","stroke-width":2},svg);
+    el("circle",{cx:lx,cy:ly,r:4.5,fill:"var(--adm-series)",stroke:"#faf9f6","stroke-width":2},svg);
     var hair=el("line",{x1:0,x2:0,y1:T,y2:H-B,stroke:"var(--adm-text-2)","stroke-width":1,opacity:0},svg);
-    var dot=el("circle",{r:5,fill:"var(--adm-series)",stroke:"#2f2f35","stroke-width":2,opacity:0},svg);
+    var dot=el("circle",{r:5,fill:"var(--adm-series)",stroke:"#faf9f6","stroke-width":2,opacity:0},svg);
     var hit=el("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"},svg);
     var tip=$("adm-tip-line");
     function move(ev){
@@ -211,7 +205,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(180deg,#36363B,#282830
     rows.forEach(function(r,i){
       var y0=T+i*rowH, bw=Math.max(6,(W-64)*r.results/max);
       var lab=el("text",{x:0,y:y0+12,class:"adm-axis"},svg); lab.textContent=r.name.length>42?r.name.slice(0,41)+"…":r.name;
-      el("rect",{x:0,y:y0+18,width:W-64,height:14,rx:4,fill:"rgba(255,255,255,.05)"},svg);
+      el("rect",{x:0,y:y0+18,width:W-64,height:14,rx:4,fill:"#e6e2db"},svg);
       el("rect",{x:0,y:y0+18,width:bw,height:14,rx:4,fill:"var(--adm-series)"},svg);
       var v=el("text",{x:W,y:y0+30,"text-anchor":"end",class:"adm-axis",style:"fill:var(--adm-text);font-weight:600"},svg); v.textContent=num(r.results);
       var hit=el("rect",{x:0,y:y0,width:W,height:rowH,fill:"transparent"},svg);
