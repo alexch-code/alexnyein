@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="C-Chat Studio">
+  <defs>
+    <linearGradient id="wine" x2=".4" y2="1">
+      <stop stop-color="#a12a40"/><stop offset="1" stop-color="#700c22"/>
+    </linearGradient>
+    <path id="c" d="M57 58H41l.65-5.2c.43-3.66-.62-5.25-3.22-5.25-3.2 0-4.3 1.92-4.87 6.1l-2.7 20.22c-.48 4 0 6.25 3.32 6.25 2.96 0 4.16-1.84 4.67-5.94l.61-4.7h16.12l-.75 5.5C53.4 86.36 46 92.9 32.8 92.9 19.47 92.9 12.4 86 14 73.2l2.91-21.1c1.36-10.9 9.55-17.3 22.63-17.3 12.32 0 19.24 6.24 18.06 17.3Z"/>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#wine)"/>
+  <g fill="#fff4e4"><use href="#c"/><use href="#c" x="45"/></g>
+  <circle cx="107" cy="84" r="8.7" fill="#ff586b"/>
+</svg>
