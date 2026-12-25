@@ -8,7 +8,7 @@
     </title>
     <meta
       name="description"
-      content="A New York studio for social content, paid ads, Shopify stores and custom business software. See our Diamonds Flash NYC work and compare monthly packages."
+      content="New York studio for social content, paid ads, Shopify websites and custom dashboards built around your business. Explore our work and compare packages."
     />
     <meta name="theme-color" content="#09090b" />
     <link rel="icon" href="studio/cc.svg" />
@@ -56,7 +56,7 @@
             <i></i> New York City <b>/</b> <time id="clock">Local time</time>
           </div>
           <h1>C-Chat Studio<span>.</span></h1>
-          <p>Content, ads, websites and the systems behind them.</p>
+          <p>Content, ads, websites and custom dashboards.</p>
           <div class="actions">
             <a href="#work" class="btn primary"
               >Explore work <span aria-hidden="true">↓</span></a
@@ -133,16 +133,16 @@
             <h2>What we do</h2>
           </div>
           <p>
-            Start with a single project or bring us in to run your content and
-            campaigns every month.
+            Hire us for a Shopify store or a custom dashboard, or bring us in to
+            run your content and ads every month.
           </p>
         </div>
         <div class="services">
           <article class="reveal">
             <img
               src="studio/services/strategy.webp"
-              width="555"
-              height="333"
+              width="762"
+              height="506"
               loading="lazy"
               alt=""
             />
@@ -157,8 +157,8 @@
           <article class="reveal">
             <img
               src="studio/services/copy.webp"
-              width="555"
-              height="333"
+              width="762"
+              height="506"
               loading="lazy"
               alt=""
             />
@@ -173,8 +173,8 @@
           <article class="reveal">
             <img
               src="studio/services/design.webp"
-              width="555"
-              height="333"
+              width="762"
+              height="506"
               loading="lazy"
               alt=""
             />
@@ -189,8 +189,8 @@
           <article class="reveal">
             <img
               src="studio/services/ads.webp"
-              width="555"
-              height="333"
+              width="762"
+              height="506"
               loading="lazy"
               alt=""
             />
@@ -205,8 +205,8 @@
           <article class="reveal">
             <img
               src="studio/services/video.webp"
-              width="555"
-              height="333"
+              width="762"
+              height="506"
               loading="lazy"
               alt=""
             />
@@ -221,8 +221,8 @@
           <article class="reveal">
             <img
               src="studio/services/brand.webp"
-              width="555"
-              height="333"
+              width="762"
+              height="506"
               loading="lazy"
               alt=""
             />
@@ -237,8 +237,8 @@
           <article class="reveal">
             <img
               src="studio/services/pages.webp"
-              width="555"
-              height="333"
+              width="762"
+              height="506"
               loading="lazy"
               alt=""
             />
@@ -253,8 +253,8 @@
           <article class="reveal">
             <img
               src="studio/services/audit.webp"
-              width="555"
-              height="333"
+              width="762"
+              height="506"
               loading="lazy"
               alt=""
             />
@@ -267,15 +267,57 @@
             </div>
           </article>
         </div>
-        <div class="builds reveal">
-          <h3>Websites &amp; systems</h3>
-          <p>
-            Shopify storefronts, product feeds and custom dashboards for teams
-            that have outgrown spreadsheets.
-          </p>
-          <button class="text-link" data-quote="build">
-            Discuss a build <i aria-hidden="true" class="diagonal"></i>
-          </button>
+        <div class="builds reveal" id="dashboards">
+          <div>
+            <p class="eyebrow label">Custom dashboards</p>
+            <h3>What does your team need to see?</h3>
+            <p>
+              We build around the way you work. Track stock across stores, see
+              who’s booked today or spot projects that need attention. Tell us
+              what you track and which tools you use for a custom quote.
+            </p>
+            <button class="btn primary" data-quote="dashboard">
+              Plan my dashboard <i aria-hidden="true" class="diagonal"></i>
+            </button>
+          </div>
+          <div class="sample">
+            <div class="segments" role="group" aria-label="Dashboard examples">
+              <button aria-pressed="true">Retail</button>
+              <button aria-pressed="false">Bookings</button>
+              <button aria-pressed="false">Projects</button>
+            </div>
+            <div class="sample-screen">
+              <div class="sample-header">
+                This week <span>Sample data</span>
+              </div>
+              <div id="metrics" aria-live="polite" aria-atomic="true"></div>
+              <svg viewBox="0 0 420 100" role="img">
+                <defs>
+                  <linearGradient id="area" x2="0" y2="1">
+                    <stop stop-color="#7ef2b8" stop-opacity=".4" />
+                    <stop offset="1" stop-color="#7ef2b8" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 20H420M0 55H420M0 90H420"
+                  fill="none"
+                  stroke="#ffffff24"
+                  stroke-dasharray="3 5"
+                />
+                <path id="area-fill" fill="url(#area)" />
+                <path
+                  id="trend"
+                  fill="none"
+                  stroke="#9fffd0"
+                  stroke-width="2.5"
+                />
+              </svg>
+              <div class="days" aria-hidden="true">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span
+                ><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <section id="packages" class="block">
@@ -302,9 +344,9 @@
         </div>
         <div class="reveal">
           <p>
-            I run C-Chat Studio in New York. At Diamonds Flash NYC, I filmed
-            jewelry at the counter, ran the ads, built the Shopify storefront
-            and developed the order desk the team uses behind the scenes.
+            I run C-Chat Studio in New York. I help businesses reach customers
+            through content and ads, build Shopify stores and design dashboards
+            around the daily work of each team.
           </p>
           <p>
             The name C-Chat is a nod to the sound of the Burmese word
@@ -365,14 +407,16 @@
           <legend>Individual services</legend>
           <div id="options"></div>
         </fieldset>
-        <label
-          >Project details<textarea
-            id="brief"
-            rows="3"
-            maxlength="650"
-            placeholder="What do you need, and when?"
-          ></textarea>
-        </label>
+        <label for="brief">Project details</label>
+        <span id="dashboard-hint" hidden
+          >What kind of business do you run? What do you track today, and
+          where?</span
+        ><textarea
+          id="brief"
+          rows="3"
+          maxlength="650"
+          placeholder="What do you need, and when?"
+        ></textarea>
         <div class="total">
           <span>Starting estimate · USD</span
           ><strong id="total" aria-live="polite">Free</strong>

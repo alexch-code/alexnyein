@@ -107,6 +107,60 @@ for (const dialog of $$("dialog")) {
   });
 }
 const quote = setupQuotes();
+
+// Only sample figures are displayed here. Nothing in this view connects to client data.
+const examples = [
+  {
+    metrics: [
+      ["Sales", "$8,540"],
+      ["Orders", "126"],
+      ["Low stock", "8"],
+    ],
+    daily: [760, 1210, 930, 1410, 1130, 1470, 1630],
+  },
+  {
+    metrics: [
+      ["Bookings", "84"],
+      ["New clients", "21"],
+      ["Open slots", "12"],
+    ],
+    daily: [8, 11, 15, 10, 14, 17, 9],
+  },
+  {
+    metrics: [
+      ["Tasks done", "48"],
+      ["In progress", "18"],
+      ["Due soon", "5"],
+    ],
+    daily: [9, 6, 10, 5, 11, 4, 3],
+  },
+];
+const examplesNav = $$(".segments button");
+function showExample(index) {
+  const { metrics, daily } = examples[index];
+  examplesNav.forEach((button, i) =>
+    button.setAttribute("aria-pressed", String(i === index)),
+  );
+  $("#metrics").innerHTML = metrics
+    .map(([label, value]) => `<div>${label}<strong>${value}</strong></div>`)
+    .join("");
+  const peak = Math.max(...daily);
+  const points = daily.map((n, i) => [i * 70, 100 - (92 * n) / peak]);
+  let line = "M" + points[0].join(" ");
+  for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i];
+    line += ` C${x - 38} ${points[i - 1][1]} ${x - 32} ${y} ${x} ${y}`;
+  }
+  $("#trend").setAttribute("d", line);
+  $("#area-fill").setAttribute("d", line + " V100 H0 Z");
+  $(".sample-screen svg").setAttribute(
+    "aria-label",
+    metrics[0][0] + " from Monday to Sunday: " + daily.join(", "),
+  );
+}
+examplesNav.forEach((button, i) => (button.onclick = () => showExample(i)));
+showExample(0);
+
 const projects = [
   {
     title: "Social content",
@@ -128,6 +182,8 @@ const projects = [
   },
   {
     title: "Photo & video",
+    inquiry: "Ask about photo & video",
+    quoteKey: "photo",
     type: "Studio photography",
     cover: "media/p/IMG_2756.jpg",
     intro:
@@ -172,11 +228,8 @@ const projects = [
       "A custom order tracker for jewelers, from stone selection through delivery.",
     story:
       "We built a shared view of each order, its production stage, deposits and shipping. The team can prepare invoices and appraisal certificates without retyping the order. Screens show demo data.",
-    stats: [
-      ["7", "Production stages"],
-      ["15 days", "Free trial"],
-      ["$50", "Per month"],
-    ],
+    inquiry: "Plan a dashboard for my business",
+    quoteKey: "dashboard",
     images: [
       ["media/od/board.jpg", "Order dashboard"],
       ["media/od/order.jpg", "Order details"],
@@ -242,12 +295,12 @@ function openProject() {
   <h2 id="project-title">${p.title}</h2><p>${p.story}</p>
   ${stats ? '<div class="results">' + stats + "</div>" : ""}
   <div class="gallery ${p.videos ? "macro" : ""}">${videos}${images}</div>
-  <div class="case-links">${p.url ? `<a class="text-link" href="${p.url}" target="_blank" rel="noopener">${p.link} <i aria-hidden="true" class="diagonal"></i></a>` : '<button class="text-link" id="ask">Ask about ' + p.title + ' <i aria-hidden="true" class="diagonal"></i></button>'}
+  <div class="case-links">${p.url ? `<a class="text-link" href="${p.url}" target="_blank" rel="noopener">${p.link} <i aria-hidden="true" class="diagonal"></i></a>` : '<button class="text-link" id="ask">' + p.inquiry + ' <i aria-hidden="true" class="diagonal"></i></button>'}
   <button class="btn" id="advance">Next project →</button></div>`;
   if ($("#ask"))
     $("#ask").onclick = () => {
       dialog.close();
-      quote(index === 3 ? "desk" : "photo");
+      quote(p.quoteKey);
     };
   $("#advance").onclick = () => {
     choose(index + 1);
