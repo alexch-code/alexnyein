@@ -373,11 +373,34 @@
               <h2>Monthly plans</h2>
             </div>
             <p>
-              Starting prices in USD. Choose a plan to customize your quote. Ad
-              spend is separate.
+              Starting prices in USD. Ad spend and software subscriptions
+              are billed separately.
             </p>
           </div>
           <div class="plans" id="plans"></div>
+          <div class="terms">
+            <h3>Included in every plan</h3>
+            <p>
+              We plan your calendar, write captions and schedule approved posts
+              on Instagram and Facebook. Each post counts once across both channels.
+              You get one round of revisions per monthly batch.
+            </p>
+            <details>
+              <summary>How do AI and automated replies work?</summary>
+              <p>
+                We can use AI to draft captions and reports. We review the
+                drafts and you approve posts before they go live. On Growth and
+                Full Digital, one keyword in an Instagram DM triggers a prewritten reply
+                with your link. Full Digital also includes up to five approved
+                answers in Shopify Inbox. Your team handles other questions.
+              </p>
+              <p>
+                We set up and maintain these replies on your connected accounts.
+                Custom AI chatbots, extra campaigns and additional shoots need a
+                separate quote.
+              </p>
+            </details>
+          </div>
           <h3 class="more">Individual services</h3>
           <div id="extras"></div>
         </div>
@@ -448,6 +471,7 @@
             <option value="">No monthly package</option>
           </select></label
         >
+        <p id="plan-summary" hidden></p>
         <fieldset>
           <legend>Individual services</legend>
           <div id="options"></div>
@@ -466,6 +490,7 @@
           <span>Starting estimate · USD</span
           ><strong id="total" aria-live="polite">Free</strong>
         </div>
+        <p class="excluded">Ad spend and software subscriptions are separate.</p>
         <div class="actions">
           <a class="btn primary" id="email"
             >Open email draft <i aria-hidden="true" class="diagonal"></i></a

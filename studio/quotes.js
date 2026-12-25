@@ -1,35 +1,42 @@
+const meta = "Management of 1 Meta campaign with 2 ad variations";
+const instagram = "1 automated Instagram DM reply with a booking or inquiry link";
 const plans = [
   [
     "Essentials",
     1200,
-    "A consistent presence on social media.",
+    "Keep your pages active with photos you already have.",
     [
-      "Monthly content calendar",
-      "Branded posts and captions",
-      "Post scheduling",
+      "8 image or carousel posts",
+      "Branded designs using your photos",
+      "Captions and a monthly calendar",
+      "Instagram and Facebook scheduling",
       "Monthly performance report",
     ],
   ],
   [
     "Growth",
-    2100,
-    "Reach new customers with paid campaigns.",
+    2400,
+    "Turn your footage into Reels and bring inquiries into your inbox.",
     [
-      "Everything in Essentials",
-      "Short-form video editing",
-      "Meta campaign management",
-      "Ad creative testing",
+      "12 posts total, including 4 Reels",
+      "Editing from footage you supply",
+      meta,
+      instagram,
+      "Monthly content and ad report",
     ],
   ],
   [
     "Full Digital",
-    4200,
-    "Connect your campaigns to your storefront.",
+    4500,
+    "Get fresh product photos and video for social and Shopify.",
     [
-      "Everything in Growth",
-      "Product photography and video",
-      "Shopify content updates",
-      "Campaign and store performance review",
+      "16 posts total, including 6 Reels",
+      "1 two-hour product shoot in NYC",
+      meta,
+      instagram,
+      "Up to 4 Shopify product page edits",
+      "Up to 5 instant answers in Shopify Inbox",
+      "Monthly content, ad and store review",
     ],
   ],
 ];
@@ -40,6 +47,12 @@ const extras = [
     "Shopify website",
     1500,
     "Store design, product navigation and setup.",
+  ],
+  [
+    "chatbot",
+    "Custom AI chatbot",
+    null,
+    "Answer common questions from approved content and route complex requests to your team.",
   ],
   [
     "dashboard",
@@ -66,7 +79,7 @@ export function setupQuotes() {
     .map(
       ([name, cost, desc, features], i) => `
     <article class="${i === 1 ? "popular" : ""}"><h3>${name}</h3>${i === 1 ? "<small>Recommended</small>" : ""}
-    <p>${desc}</p><strong>${money(cost)}</strong> / month
+    <p>${desc}</p><div class="rate"><strong>${money(cost)}</strong> / month</div>
     <ul>${features.map((text) => "<li>" + text + "</li>").join("")}</ul>
     <button data-quote="${name}" class="btn ${i === 1 ? "primary" : ""}">Choose ${name} <i aria-hidden="true" class="diagonal"></i></button></article>`,
     )
@@ -92,13 +105,22 @@ export function setupQuotes() {
     const selected = extras.filter(([id]) =>
       checks.some((box) => box.value === id && box.checked),
     );
-    const dashboard = selected.some(([id]) => id === "dashboard");
+    const custom = selected.filter(([, , cost]) => cost === null);
+    const dashboard = custom.some(([id]) => id === "dashboard");
+    const chatbot = custom.some(([id]) => id === "chatbot");
+    const summary = $("#plan-summary");
+    summary.hidden = !monthlyPlan;
+    summary.textContent = monthlyPlan
+      ? monthlyPlan[3].join(" · ")
+      : "";
     $("#dashboard-hint").hidden = !dashboard;
     if (dashboard) notes.setAttribute("aria-describedby", "dashboard-hint");
     else notes.removeAttribute("aria-describedby");
     notes.placeholder = dashboard
       ? "For example, we manage bookings across two locations in spreadsheets."
-      : "What do you need, and when?";
+      : chatbot
+        ? "Where should the bot reply, and when should your team take over?"
+        : "What do you need, and when?";
     const monthly = monthlyPlan?.[1];
     const once = selected.reduce((sum, [, , cost]) => sum + (cost ?? 0), 0);
     const totals = [
@@ -118,7 +140,12 @@ export function setupQuotes() {
       items
         ? "I’d like a quote for " + items + "."
         : "I’d like a free consultation.",
-      totals && "Starting estimate in USD before ad spend — " + totals,
+      monthlyPlan && monthlyPlan[3].join(" · "),
+      totals && "Starting estimate in USD — " + totals,
+      (monthlyPlan || chatbot) &&
+        "Ad spend and software subscriptions are separate.",
+      chatbot &&
+        "Please quote the custom AI chatbot separately.",
       dashboard &&
         "Please quote the dashboard separately based on my workflow.",
       notes.value.trim(),
@@ -127,9 +154,9 @@ export function setupQuotes() {
       .filter(Boolean)
       .join("\n\n");
     request = subject + "\n\n" + body;
-    $("#total").textContent = dashboard
+    $("#total").textContent = custom.length
       ? totals
-        ? totals + " + dashboard by quote"
+        ? totals + " + " + custom.map(([id]) => id).join(" and ") + " by quote"
         : "Custom quote"
       : totals || "Free";
     $("#email").href =
