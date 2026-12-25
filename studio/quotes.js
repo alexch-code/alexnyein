@@ -42,10 +42,10 @@ const extras = [
     "Store design, product navigation and setup.",
   ],
   [
-    "desk",
-    "DF Order Desk",
-    50,
-    "Custom order tracking for jewelers. Free for 15 days, then billed monthly.",
+    "dashboard",
+    "Custom dashboard",
+    null,
+    "Track orders, appointments or projects in one place, built around your team.",
   ],
 ];
 const money = (n) =>
@@ -54,6 +54,8 @@ const money = (n) =>
     currency: "USD",
     maximumFractionDigits: 0,
   });
+const extraPrice = (id, cost) =>
+  cost === null ? "By quote" : (id === "store" ? "From " : "") + money(cost);
 const $ = (selector) => document.querySelector(selector);
 export function setupQuotes() {
   const dialog = $("#quote"),
@@ -72,7 +74,7 @@ export function setupQuotes() {
   $("#extras").innerHTML = extras
     .map(
       ([id, name, cost, desc]) =>
-        `<button data-quote="${id}"><b>${name}</b><span>${desc}</span><strong>${id === "store" ? "From " : ""}${money(cost)}${id === "desk" ? " / month" : ""}</strong><i>+</i></button>`,
+        `<button data-quote="${id}"><b>${name}</b><span>${desc}</span><strong>${extraPrice(id, cost)}</strong><i>+</i></button>`,
     )
     .join("");
   for (const [name, cost] of plans)
@@ -80,7 +82,7 @@ export function setupQuotes() {
   $("#options").innerHTML = extras
     .map(
       ([id, name, cost]) =>
-        `<label><input type="checkbox" value="${id}">${name}<span>${money(cost)}${id === "desk" ? "/month" : ""}</span></label>`,
+        `<label><input type="checkbox" value="${id}">${name}<span>${extraPrice(id, cost)}</span></label>`,
     )
     .join("");
   const checks = Array.from(form.querySelectorAll("input"));
@@ -90,13 +92,15 @@ export function setupQuotes() {
     const selected = extras.filter(([id]) =>
       checks.some((box) => box.value === id && box.checked),
     );
-    const monthly =
-      (monthlyPlan?.[1] || 0) +
-      (selected.find(([id]) => id === "desk")?.[2] || 0);
-    const once = selected.reduce(
-      (n, [id, , cost]) => (id === "desk" ? n : n + cost),
-      0,
-    );
+    const dashboard = selected.some(([id]) => id === "dashboard");
+    $("#dashboard-hint").hidden = !dashboard;
+    if (dashboard) notes.setAttribute("aria-describedby", "dashboard-hint");
+    else notes.removeAttribute("aria-describedby");
+    notes.placeholder = dashboard
+      ? "For example, we manage bookings across two locations in spreadsheets."
+      : "What do you need, and when?";
+    const monthly = monthlyPlan?.[1];
+    const once = selected.reduce((sum, [, , cost]) => sum + (cost ?? 0), 0);
     const totals = [
       monthly && money(monthly) + "/month",
       once && money(once) + " one-time",
@@ -115,13 +119,19 @@ export function setupQuotes() {
         ? "I’d like a quote for " + items + "."
         : "I’d like a free consultation.",
       totals && "Starting estimate in USD before ad spend — " + totals,
+      dashboard &&
+        "Please quote the dashboard separately based on my workflow.",
       notes.value.trim(),
       "What are the next steps?",
     ]
       .filter(Boolean)
       .join("\n\n");
     request = subject + "\n\n" + body;
-    $("#total").textContent = totals || "Free";
+    $("#total").textContent = dashboard
+      ? totals
+        ? totals + " + dashboard by quote"
+        : "Custom quote"
+      : totals || "Free";
     $("#email").href =
       "mailto:nyein2k17@gmail.com?subject=" +
       encodeURIComponent(subject) +
@@ -134,8 +144,6 @@ export function setupQuotes() {
     form.reset();
     plan.value = plans.some(([name]) => name === key) ? key : "";
     checks.forEach((box) => (box.checked = box.value === key));
-    if (key === "build")
-      notes.value = "I’d like to discuss a website or a custom system.";
     if (key === "photo")
       notes.value = "I’d like a quote for product photography and video.";
     update();
