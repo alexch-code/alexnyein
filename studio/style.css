@@ -772,7 +772,13 @@ footer h2 span {
   margin: 18px 0;
   min-height: 3.2em;
 }
+.rate {
+  color: var(--muted);
+  font-size: 14px;
+}
 .plans strong {
+  color: var(--ink);
+  margin-right: 4px;
   font-size: clamp(36px, 3.45vw, 52px);
   letter-spacing: -0.05em;
   font-weight: 420;
@@ -785,8 +791,8 @@ footer h2 span {
   font-size: 10px;
 }
 .plans ul {
-  padding: 22px 0;
-  margin: 24px 0;
+  padding: 21px 0 0;
+  margin: 17px 0 22px;
   border-top: 1px solid var(--line);
   list-style: none;
 }
@@ -802,6 +808,31 @@ footer h2 span {
 }
 .plans .btn {
   margin-top: auto;
+}
+.terms {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 14px 30px;
+}
+.terms h3 {
+  font-size: 21px;
+  line-height: 1.35;
+}
+.terms details {
+  grid-column: 2;
+}
+.terms summary {
+  color: var(--green);
+  cursor: pointer;
+}
+.terms details p {
+  margin-top: 12px;
+}
+#plan-summary,
+.excluded {
+  margin-top: 8px;
+  font-size: 13px;
 }
 .more {
   margin: 58px 0 28px;
@@ -1041,6 +1072,18 @@ form .btn {
   font-size: 13px;
   text-align: center;
 }
+@media (min-width: 851px) and (max-width: 1100px) {
+  .plans article {
+    padding-top: 36px;
+  }
+  .plans small {
+    top: 12px;
+    left: clamp(20px, 2.3vw, 40px);
+  }
+  .plans p {
+    min-height: 4.65em;
+  }
+}
 @media (max-width: 1100px) {
   .services {
     grid-template-columns: repeat(2, 1fr);
@@ -1055,11 +1098,6 @@ form .btn {
     padding: 7px 9px;
     font-size: 13px;
   }
-  .plans small {
-    position: static;
-    order: -1;
-    margin-bottom: 9px;
-  }
   .section-head > p {
     max-width: 33ch;
   }
@@ -1068,6 +1106,12 @@ form .btn {
   }
 }
 @media (max-width: 850px) {
+  .terms {
+    display: block;
+  }
+  .terms > * + * {
+    margin-top: 12px;
+  }
   .top nav {
     display: none;
   }
@@ -1139,9 +1183,6 @@ form .btn {
   }
   .plans p {
     min-height: 0;
-  }
-  .plans small {
-    position: absolute;
   }
   #extras button {
     grid-template-columns: 1fr auto 18px;
