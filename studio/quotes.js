@@ -149,7 +149,9 @@ export function setupQuotes() {
       dashboard &&
         "Please quote the dashboard separately based on my workflow.",
       notes.value.trim(),
-      "What are the next steps?",
+      items
+        ? "Please confirm the scope, timeline and final price for my approval."
+        : "When are you available to talk?",
     ]
       .filter(Boolean)
       .join("\n\n");
@@ -160,7 +162,7 @@ export function setupQuotes() {
         : "Custom quote"
       : totals || "Free";
     $("#email").href =
-      "mailto:nyein2k17@gmail.com?subject=" +
+      "mailto:cchatstudio.nyc@gmail.com?subject=" +
       encodeURIComponent(subject) +
       "&body=" +
       encodeURIComponent(body);
