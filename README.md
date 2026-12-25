@@ -20,7 +20,7 @@ the same files work under the GitHub Pages project path.
 
 Use only approved public media and demo data in this repository.
 The Diamonds Flash portfolio uses existing photos, video, and screenshots from
-`media/`. The service cards use AI-generated product illustrations. Dashboard previews use illustrative figures managed in `studio/main.js`.
+`media/`. Each service card uses a silent five-second 3D loop with a matching WebP poster. Keep both files under the same base name in `studio/services/`. Cards pause when out of view or behind a dialog. Visitors with reduced motion see posters until they enable motion. Dashboard previews use illustrative figures managed in `studio/main.js`.
 
 ## Credits
 

@@ -6,7 +6,7 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)");
 const motion = new EventTarget();
-const motionButtons = [$("#motion"), $(".mini-motion")];
+const motionButtons = [$("#motion"), $(".mini-motion"), $("#service-motion")];
 function setMotion(active) {
   motion.active = active;
   document.body.classList.toggle("still", !active);
@@ -28,6 +28,42 @@ prefersReduced.addEventListener("change", (e) => setMotion(!e.matches));
 motionButtons.forEach(
   (button) => (button.onclick = () => setMotion(!motion.active)),
 );
+// Keep all eight videos silent, and only decode cards on screen.
+const visibleLoops = new Set();
+function syncLoop(video) {
+  if (
+    !visibleLoops.has(video) ||
+    !motion.active ||
+    document.hidden ||
+    $("dialog[open]")
+  ) {
+    video.pause();
+    return;
+  }
+  video.muted = true;
+  video.play().catch((error) => {
+    // A browser or low-power setting can block muted autoplay.
+    if (error.name === "NotAllowedError" && motion.active) setMotion(false);
+  });
+}
+function syncLoops() {
+  visibleLoops.forEach(syncLoop);
+}
+const loopObserver = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) visibleLoops.add(target);
+    else visibleLoops.delete(target);
+    syncLoop(target);
+  }
+});
+$$(".services video").forEach((video) => loopObserver.observe(video));
+motion.addEventListener("change", syncLoops);
+document.addEventListener("visibilitychange", syncLoops);
+const dialogObserver = new MutationObserver(syncLoops);
+$$("dialog").forEach((dialog) =>
+  dialogObserver.observe(dialog, { attributeFilter: ["open"] }),
+);
+
 const ny = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
   hour: "2-digit",
@@ -153,6 +189,14 @@ function showExample(index) {
   }
   $("#trend").setAttribute("d", line);
   $("#area-fill").setAttribute("d", line + " V100 H0 Z");
+  if (motion.active) {
+    const chart = $(".sample-screen svg");
+    chart.getAnimations().forEach((animation) => animation.cancel());
+    chart.animate(
+      [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+      { duration: 600, easing: "ease-out" },
+    );
+  }
   $(".sample-screen svg").setAttribute(
     "aria-label",
     metrics[0][0] + " from Monday to Sunday: " + daily.join(", "),
