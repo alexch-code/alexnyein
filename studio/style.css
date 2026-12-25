@@ -14,8 +14,8 @@
   --ink: #faf6f2;
   --muted: #bcb7bd;
   --line: #fff2ee29;
-  --red: #ff757f;
-  --green: #9fe4bc;
+  --red: #eb8990;
+  --green: #aedbc5;
   --wine: #931833;
   --black: #09090b;
   --glass-edge:
@@ -263,9 +263,9 @@ video {
   flex-direction: column;
   text-align: center;
   background:
-    radial-gradient(ellipse at 80% 35%, #71173077, transparent 57%),
-    radial-gradient(ellipse at 12% 68%, #45121caa, transparent 52%),
-    linear-gradient(150deg, #07070a 12%, #230a12 62%, #061712);
+    radial-gradient(ellipse at 80% 35%, #56222c48, transparent 57%),
+    radial-gradient(ellipse at 12% 68%, #301a225c, transparent 52%),
+    linear-gradient(150deg, #07070a 12%, #120f13 62%, #0c1110);
 }
 .stars {
   position: absolute;
@@ -338,6 +338,7 @@ footer h2 span {
   left: 50%;
   transform: translateX(-50%);
   height: 183%;
+  filter: saturate(0.46);
   background: url(nyc-maroon.webp) center / 100% 100% no-repeat;
   mask-image: linear-gradient(transparent, #000 33%);
 }
@@ -580,13 +581,22 @@ footer h2 span {
   display: flex;
   flex-direction: column;
   position: relative;
-  background: #21161b;
-  --tint: #7d142c5e;
+  background: #151519;
 }
-.services
-  article:is(:nth-child(2), :nth-child(4), :nth-child(5), :nth-child(7)) {
-  background: #101b19;
-  --tint: #075e495e;
+.services-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 26px);
+}
+#service-motion {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--shine), #ffffff06;
+  border: 1px solid #ffffff33;
+  box-shadow: var(--glass-edge);
 }
 .services article::after {
   position: absolute;
@@ -598,25 +608,21 @@ footer h2 span {
     inset 0 1px 1px #fff7,
     inset 0 -1px 1px #fff2;
 }
-.services article img {
+.services article video {
   width: 100%;
   height: auto;
-  transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-body:not(.still) .services article:hover img {
-  transform: scale(1.055);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  pointer-events: none;
 }
 .services article div {
   flex: 1;
   position: relative;
   padding: 22px;
-  margin-top: -18px;
+  margin-top: -12px;
   border-radius: 21px 21px 0 0;
   box-shadow: inset 0 1px 1px #ffffff50;
-  background:
-    var(--shine),
-    radial-gradient(ellipse at top left, var(--tint), transparent 78%),
-    #09090bb8;
+  background: var(--shine), #09090b96;
   backdrop-filter: blur(24px) saturate(165%);
 }
 .services article p {
@@ -648,8 +654,8 @@ body:not(.still) .services article:hover img {
   margin-top: 24px;
   background:
     var(--shine),
-    radial-gradient(ellipse at 85% 100%, #04513f, transparent 50%),
-    radial-gradient(ellipse at 8% 10%, #661229, transparent 63%), #100d11;
+    radial-gradient(ellipse at 85% 100%, #21312e, transparent 50%),
+    radial-gradient(ellipse at 8% 10%, #35252d, transparent 63%), #100d11;
 }
 .builds h3 {
   font-size: clamp(34px, 3.6vw, 56px);
@@ -744,7 +750,7 @@ body:not(.still) .services article:hover img {
 }
 #packages {
   background:
-    radial-gradient(ellipse at 42% 15%, #521424, transparent 55%), #160e12;
+    radial-gradient(ellipse at 42% 15%, #312329, transparent 55%), #111013;
   border-block: 1px solid var(--line);
 }
 .plans {
@@ -759,8 +765,8 @@ body:not(.still) .services article:hover img {
   backdrop-filter: blur(22px);
 }
 .plans article.popular {
-  background: var(--shine), linear-gradient(150deg, #81113899, #1e1016cc 73%);
-  border-color: #ff6a7d99;
+  background: var(--shine), linear-gradient(150deg, #51243588, #1e1016cc 73%);
+  border-color: #bb748188;
 }
 .plans p {
   margin: 18px 0;
@@ -836,7 +842,7 @@ body:not(.still) .services article:hover img {
 }
 footer {
   background:
-    radial-gradient(ellipse at 50% 110%, #691028, transparent 75%), #120c0f;
+    radial-gradient(ellipse at 50% 110%, #40232d, transparent 75%), #0e0d10;
   text-align: center;
   padding: 88px 0 32px;
 }
@@ -948,7 +954,7 @@ figcaption {
 }
 #quote {
   width: min(94%, 560px);
-  background: var(--shine), linear-gradient(135deg, #36121eee, #111013e6 60%);
+  background: var(--shine), linear-gradient(135deg, #302129ee, #111013e6 60%);
   box-shadow: var(--glass-edge);
   backdrop-filter: blur(30px);
   border-radius: 24px;
@@ -1425,14 +1431,17 @@ form .btn {
   background: currentColor;
 }
 #motion span:first-child:before,
-.mini-motion:before {
+.mini-motion:before,
+#service-motion span:before {
+  display: block;
   content: "";
   width: 4px;
   height: 11px;
   border-inline: 2px solid currentColor;
 }
 .still #motion span:first-child:before,
-.still .mini-motion:before {
+.still .mini-motion:before,
+.still #service-motion span:before {
   width: 0;
   height: 0;
   margin-left: 2px;
