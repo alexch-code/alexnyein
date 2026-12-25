@@ -1,409 +1,530 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>cchat studio · Creative studio, New York</title>
-<meta name="description" content="cchat studio: content, ads, websites and the systems behind them. New York.">
-<meta name="theme-color" content="#07090c">
-<link rel="icon" href="data:image/jpeg;base64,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">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07090c;--ink:#e8ecf2;--sub:#9aa3b0;--dim:#5b6472;--line:rgba(232,236,242,.16);--acc:#c23a52;--mar:#7a1828;--mar2:#a3283c;--f:"Geist",system-ui,sans-serif;--m:"Geist Mono",ui-monospace,monospace}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font:400 14px/1.5 var(--f);-webkit-font-smoothing:antialiased}
-canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-a{color:inherit;text-decoration:none}
-.mono{font-family:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-:focus-visible{outline:1px dashed var(--ink);outline-offset:4px}
-
-/* loader */
-#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 70%,#0f141b,#05070a 70%);transition:opacity 1s,visibility 1s}
-#loader.gone{opacity:0;visibility:hidden}
-#loader .c{display:grid;justify-items:center;gap:22px;text-align:center}
-#loader .sess{color:var(--dim)}
-#hold{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
-#hold svg{position:absolute;inset:0;transform:rotate(-90deg)}
-#hold circle{fill:none;stroke-width:1}
-#hold .bg{stroke:var(--line)}#hold .fg{stroke:var(--acc);stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset .1s linear}
-#hold span{font-family:var(--m);font-size:10px;letter-spacing:.14em}
-#pct{color:var(--sub)}
-#loader .hint{color:var(--dim)}
-
-/* hud */
-.hud{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:0;transition:opacity 1.2s .2s}
-.hud.on{opacity:1}
-.hud > *{pointer-events:auto}
-.tl{position:absolute;left:32px;top:30px;display:flex;gap:64px}
-.tl .col{display:grid;gap:6px;align-content:start}
-.tl .lab{color:var(--dim);margin-bottom:6px}
-.tl button{text-align:left;color:var(--dim);font-family:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:color .3s}
-.tl button.on,.tl button:hover{color:var(--ink)}
-.tl #idx button.on::before{content:"";display:inline-block;width:6px;height:6px;background:var(--acc);margin-right:8px;vertical-align:1px}
-.role{position:absolute;right:330px;top:40px;color:var(--sub)}
-.cta{position:absolute;right:32px;top:30px;padding:12px 14px;background:var(--mar);border:1px solid var(--mar2);color:#fff;font-family:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:background .3s,color .3s}
-.cta:hover{background:var(--ink);color:var(--bg)}
-.ticks{position:absolute;left:32px;top:50%;transform:translateY(-50%);display:grid;gap:8px}
-.ticks i{display:block;width:2px;height:44px;background:var(--line);transition:background .4s}
-.ticks i.on{background:var(--ink)}
-.card{position:absolute;left:calc(50% + 14vw);top:24vh;max-width:460px}
-.tags{display:flex;gap:6px;margin-bottom:10px}
-.tags span{border:1px solid var(--line);padding:4px 8px;font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
-.card h1{margin:0;font-weight:100;font-size:clamp(44px,6.2vw,92px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;transition:opacity .4s,transform .6s}
-.card .view{margin-top:18px;display:inline-flex;gap:8px;font-family:var(--m);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.card .view:hover{color:var(--acc)}
-.card.swap h1,.card.swap .tags,.card.swap .line{opacity:0;transform:translateY(8px)}
-.card .tags,.card .line{transition:opacity .4s,transform .6s}
-.card .line{margin:14px 0 0;color:var(--sub);max-width:34ch;font-size:14px}
-.leader{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(232,236,242,.7));transform-origin:right center;pointer-events:none}
-.arr{position:absolute;top:50%;font-family:var(--m);font-size:18px;color:var(--sub);padding:10px;transition:color .3s}
-.arr:hover{color:var(--ink)}.arr.l{left:27vw}.arr.r{right:27vw}
-.br{position:absolute;right:32px;bottom:28px;display:flex;gap:48px;color:var(--sub)}
-.br b{color:var(--ink);font-weight:500}
-.bl{position:absolute;left:32px;bottom:28px;color:var(--dim)}
-@media (max-width:820px){
-  .tl{left:18px;top:18px;gap:28px}.role{display:none}.cta{right:18px;top:18px}
-  .card{left:18px;right:18px;top:auto;bottom:96px;max-width:none}.card h1{font-size:clamp(40px,13vw,64px)}
-  .ticks,.leader,.arr,.br .xy{display:none}.br{right:18px;bottom:22px}.bl{left:18px;bottom:22px}
-}
-
-/* overlay pages */
-.page{position:fixed;inset:0;z-index:30;overflow-y:auto;background:rgba(7,9,12,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
-.page.open{opacity:1;visibility:visible}
-.page .in{max-width:1320px;margin:0 auto;padding:110px 32px 120px}
-.page .close{position:fixed;right:32px;top:30px;z-index:31;padding:12px 14px;border:1px dashed rgba(232,236,242,.5);font-family:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.page .close:hover{background:var(--ink);color:var(--bg)}
-.ph-top{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
-.ph-top h2{margin:10px 0 0;font-weight:100;font-size:clamp(48px,8vw,128px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase}
-.ph-top p{margin:0;color:var(--sub);font-size:17px;line-height:1.55}
-.ph-top .hl{color:var(--ink);font-size:22px;font-weight:300;margin-bottom:14px;line-height:1.3}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:48px}
-.meta div{padding:16px 16px 16px 0;display:grid;gap:4px}
-.meta div span:first-child{color:var(--dim)}
-.meta div span:last-child{font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 48px}
-.stats div{padding:0 20px 0 0;border-left:1px solid var(--line);padding-left:18px}
-.stats b{display:block;font-weight:100;font-size:clamp(40px,5vw,76px);letter-spacing:-.03em;line-height:1}
-.stats span{color:var(--sub);font-size:13px}
-.media{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.media figure{margin:0;background:#0d1117;overflow:hidden;position:relative}
-.media video,.media img{display:block;width:100%;height:100%;object-fit:cover}
-.media figcaption{position:absolute;left:12px;bottom:10px;font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#e8ecf2;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.m-v{grid-column:span 4;aspect-ratio:1/1}.m-p{grid-column:span 4;aspect-ratio:1/1}.m-sq{grid-column:span 4;aspect-ratio:1/1}.m-sq img{object-fit:contain!important}.m-w{grid-column:span 12}.m-h{grid-column:span 6}.m-ph{grid-column:span 3}
-.m-w img,.m-h img{height:auto}
-.browser{background:#e9e9e9;padding-top:26px;position:relative}
-.browser::before{content:"";position:absolute;left:12px;top:9px;width:42px;height:8px;background:radial-gradient(circle at 4px 4px,#c9c9c9 3.5px,transparent 4px) 0 0/14px 8px repeat-x}
-.nextp{margin-top:70px;border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
-.nextp button{font-weight:100;font-size:clamp(32px,4vw,60px);text-transform:uppercase;letter-spacing:-.01em}
-.nextp button:hover{color:var(--acc)}
-@media (max-width:820px){.m-sq{grid-column:span 6}.page .in{padding:90px 18px 90px}.page .close{right:18px;top:18px}.ph-top{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr;gap:20px}
-  .m-v{grid-column:span 6}.m-p{grid-column:span 6}.m-h{grid-column:span 12}.m-ph{grid-column:span 6}}
-/* about */
-.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
-.blk h3{margin:0 0 14px;color:var(--dim)}
-.blk ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.blk li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.blk li span:last-child{color:var(--sub);text-align:right}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.links a{padding:12px 14px;border:1px dashed rgba(232,236,242,.5);font-family:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.links a:hover{background:var(--ink);color:var(--bg)}
-@media (max-width:820px){.ab-grid{grid-template-columns:1fr;gap:36px}}
-.noscript{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
-.logo-s{width:22px;height:22px;border-radius:6px;vertical-align:-6px;margin-right:10px}.logo-l{width:72px;height:72px;border-radius:18px;box-shadow:0 0 50px rgba(163,40,60,.45)}.tags span.acc-tag{background:var(--mar);border-color:var(--mar2);color:#fff}</style>
-</head>
-<body>
-<canvas id="gl" aria-hidden="true"></canvas>
-
-<div id="loader" role="dialog" aria-label="Enter cchat studio">
-  <div class="c">
-    <img class="logo-l" src="data:image/jpeg;base64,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" alt="cchat studio logo"><span class="mono sess" id="sess">Session 0X0000</span>
-    <button id="hold" type="button" aria-label="Hold to enter"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" id="ring" cx="50" cy="50" r="45"/></svg><span>HOLD</span></button>
-    <span class="mono">Hold to enter the studio</span>
-    <span class="mono hint">or hold space · <span id="pct">0%</span></span>
-  </div>
-</div>
-
-<div class="hud" id="hud">
-  <div class="tl">
-    <div class="col"><span class="mono lab">[ Nav ]</span><button class="on" data-nav="work">Work,</button><button data-nav="about">About</button></div>
-    <div class="col" id="idx"><span class="mono lab">[ Index ]</span></div>
-  </div>
-  <span class="mono role">Creative studio · New York</span>
-  <button class="cta" data-nav="about">Get in touch →</button>
-  <div class="ticks" id="ticks"></div>
-  <div class="leader" id="leader"></div>
-  <div class="card" id="card">
-    <div class="tags"><span class="acc-tag">Project</span><span id="kind">Social</span></div>
-    <h1 id="title">Content</h1>
-    <p class="line" id="line"></p>
-    <button class="view" id="view" type="button">→ View project</button>
-  </div>
-  <button class="arr l" id="prev" type="button" aria-label="Previous project">«</button>
-  <button class="arr r" id="next" type="button" aria-label="Next project">»</button>
-  <div class="bl mono"><img class="logo-s" src="data:image/jpeg;base64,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" alt="">cchat studio</div>
-  <div class="br mono"><span class="xy" id="xy">X 0.500 · Y 0.500</span><span><b id="clock">00:00:00</b> New York, US</span></div>
-</div>
-
-<section class="page" id="proj" aria-label="Project" tabindex="-1"><button class="close" data-close type="button">← Back to the studio</button><div class="in" id="projIn"></div></section>
-
-<section class="page" id="about" aria-label="About cchat studio" tabindex="-1"><button class="close" data-close type="button">← Back to the studio</button>
-  <div class="in">
-    <div class="ph-top"><div><span class="mono" style="color:var(--dim)">About</span><h2>cchat<br>studio.</h2></div>
-      <div><p class="hl">Content, ads, websites and the systems behind them. One studio, every channel.</p><p>We're a creative studio in New York. We shoot and edit content on the shop floor, run Meta ads with a budget kept for testing, design and build Shopify stores, and make the internal tools a team runs on every day.</p></div></div>
-    <div class="stats"><div><b>1.74M</b><span>Instagram views in year one for Diamonds Flash NYC</span></div><div><b>10.7×</b><span>More views than the year before we started</span></div><div><b>31×</b><span>Content interactions, year over year</span></div></div>
-    <div class="ab-grid">
-      <div class="blk"><h3 class="mono">Services</h3><ul><li><span>Content</span><span>Reels, product photo and video</span></li><li><span>Ads</span><span>Meta ads, creative testing</span></li><li><span>Websites</span><span>Shopify design and build</span></li><li><span>Systems</span><span>Dashboards, invoices, order tracking</span></li></ul></div>
-      <div class="blk"><h3 class="mono">Packages</h3><ul><li><span>Essentials</span><span>$1,200 / month</span></li><li><span>Growth · recommended</span><span>$2,100 / month</span></li><li><span>Full Digital</span><span>$4,200 / month</span></li><li><span>Audit and 90-day plan</span><span>$500 one-off</span></li><li><span>Shopify website build</span><span>From $1,500</span></li><li><span>DF Order Desk</span><span>$50 / month</span></li></ul></div>
-      <div class="blk"><h3 class="mono">Process</h3><ul><li><span>01 Discover</span><span>Find the signal</span></li><li><span>02 Design</span><span>Shape the story</span></li><li><span>03 Deploy</span><span>Put it in motion</span></li><li><span>04 Optimize</span><span>Learn and improve</span></li></ul></div>
-      <div class="blk"><h3 class="mono">Contact</h3><ul><li><span>Instagram</span><span>@cchatstudio</span></li><li><span>Email</span><span>nyein2k17@gmail.com</span></li><li><span>Studio</span><span>New York, US</span></li><li><span>Status</span><span style="color:var(--acc)">Available for projects</span></li></ul>
-        <div class="links"><a href="mailto:nyein2k17@gmail.com?subject=Project%20enquiry">Email us →</a><a href="https://instagram.com/cchatstudio" target="_blank" rel="noopener">Instagram →</a></div></div>
-    </div>
-  </div>
-</section>
-
-<noscript><div class="noscript">cchat studio · Content, ads, websites and systems · New York · nyein2k17@gmail.com · instagram.com/cchatstudio</div></noscript>
-
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module">
-import * as THREE from 'three';
-
-/* ---------------- content ---------------- */
-const P = [
- {id:'content', title:'Content', kind:'Social', line:'Short video of real pieces and real requests, shot and edited on the showroom floor.',
-  headline:'Short video that reaches people who don\'t follow yet.',
-  desc:'We film loose stones, rings and watches in the showroom, edit the same day and post to Instagram and Facebook. Every clip here is shot in 4K on a phone, under one desk light.',
-  meta:[['Client','Diamonds Flash NYC'],['Role','Shoot, edit, post'],['Channel','Instagram, Facebook'],['Year','2025–2026']],
-  stats:[['93,225','Views in the last 30 days'],['87%','From people who don\'t follow yet'],['1.74M','Instagram views, year one']],
-  media:[['v','IMG_2753','Marquise · 4K'],['v','IMG_2758','Oval · 4K'],['v','IMG_2751','Pear · 4K']]},
- {id:'photo', title:'Photo &amp; video', kind:'Studio', line:'Every stone photographed and filmed in-house, then edited for each channel.',
-  headline:'Every stone, shot like it\'s the only one.',
-  desc:'Macro stills and slow loops of each diamond, held in tweezers against black. The same files run on Instagram, the website and the ads. Photos are full 12-megapixel originals.',
-  meta:[['Client','Diamonds Flash NYC'],['Role','Photography, video, retouch'],['Format','4K video, 12MP stills'],['Year','2025–2026']],
-  media:[['v','IMG_2741','Hexagonal step cut · 4K'],['v','IMG_2780','Emerald cut · 4K'],['v','IMG_2739','Cushion · 4K'],
-   ['p','IMG_2752','Marquise'],['p','IMG_2756','Oval'],['p','IMG_2782','Emerald'],['p','IMG_2733','Cushion'],['p','IMG_2743','Hexagonal'],['p','IMG_2781','Emerald, top']]},
- {id:'web', title:'Storefront', kind:'Shopify', line:'diamondsflash.com: the store\'s online showroom, designed and built end to end.',
-  headline:'A store that answers the questions customers ask at the counter.',
-  desc:'Designed and built on Shopify: shop, watches, custom jewelry and appointments. A sync script keeps 590+ watches listed from the supplier feed, and a diamond selector and ring builder run on a live diamond backend.',
-  meta:[['Client','Diamonds Flash NYC'],['Role','Design and build'],['Platform','Shopify'],['Link','diamondsflash.com']], url:'https://diamondsflash.com',
-  stats:[['590+','Watches synced from the supplier'],['4','Custom features: selector, builder, sync, map'],['1','Store, end to end']],
-  media:[['w','home','Home'],['h','watches','Watches · 549 items'],['h','product','Product page'],['w','custom','Custom jewelry']]},
- {id:'desk', title:'Order Desk', kind:'System', line:'Custom-order tracking for jewelers: from the stone to delivery.',
-  headline:'When spreadsheets stop working, we build the tool.',
-  desc:'DF Order Desk tracks every custom piece through CAD, casting, setting and delivery, with costs and profit per order, deposits, invoices and appraisal certificates, appointments and shipping. Built for a Diamond District store, now open to other jewelers at $50 a month. Screens show demo data.',
-  meta:[['Product','DF Order Desk'],['Role','Design and build'],['Stack','Cloudflare, Shopify sync'],['Price','$50 / month']],
-  stats:[['7','Stages from confirmed to delivered'],['15 days','Free before billing starts'],['$50','Per month, cancel any time']],
-  media:[['o','board','Orders board'],['o','order','Order detail'],['o','invoice-editor','Invoice editor, live preview'],['op','invoice','Invoice'],['op','certificate','Appraisal certificate'],['om','mobile','On the phone']]}
-];
-const N = P.length;
-
-/* ---------------- renderer + scene ---------------- */
-const cv = document.getElementById('gl');
-const R = new THREE.WebGLRenderer({canvas:cv, antialias:true, powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio, 2));
-R.outputColorSpace = THREE.SRGBColorSpace;
-R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
-R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-const S = new THREE.Scene();
-S.background = new THREE.Color(0x06080b);
-S.fog = new THREE.FogExp2(0x070a0e, 0.018);
-const C = new THREE.PerspectiveCamera(42, 1, .1, 400);
-
-// procedural concrete texture
-function concreteTex(w=512,h=512,base=58){
-  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
-  x.fillStyle=`rgb(${base},${base+2},${base+5})`;x.fillRect(0,0,w,h);
-  for(let i=0;i<9000;i++){const v=Math.random()*40-20;x.fillStyle=`rgba(${base+v},${base+v+2},${base+v+5},.35)`;const s=Math.random()*3+1;x.fillRect(Math.random()*w,Math.random()*h,s,s)}
-  for(let i=0;i<30;i++){const g=x.createLinearGradient(0,Math.random()*h,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.18)');x.fillStyle=g;const X=Math.random()*w;x.fillRect(X,0,Math.random()*40+6,h)}
-  x.strokeStyle='rgba(0,0,0,.25)';for(let y=0;y<h;y+=h/4){x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
-const conc = concreteTex();
-const mConc = new THREE.MeshStandardMaterial({map:conc, color:0x8a909a, roughness:.92, metalness:0});
-const mFloor = new THREE.MeshStandardMaterial({color:0x0c0f13, roughness:.28, metalness:.55});
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(400,400), mFloor); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; S.add(ground);
-
-// atrium: a ring of tall pillars, mezzanine slabs and a back wall
-const arch = new THREE.Group(); S.add(arch);
-function box(w,h,d,x,y,z,mat=mConc,ry=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;arch.add(m);
-  const t=m.material.map;return m}
-const RAD=26, PIL=14;
-for(let i=0;i<PIL;i++){const a=i/PIL*Math.PI*2; const x=Math.sin(a)*RAD, z=Math.cos(a)*RAD;
-  box(3.2,60,3.2,x,30,z,mConc,a);
-  // warm uplight at the base
-  const glow=new THREE.Mesh(new THREE.PlaneGeometry(3.2,5),new THREE.MeshBasicMaterial({color:0xffb27a,transparent:true,opacity:.0,depthWrite:false}));
-  const gl2=new THREE.PointLight(0xffa46b,14,14,1.8);gl2.position.set(x*0.9,1.2,z*0.9);arch.add(gl2);
-}
-// mezzanine ring slabs
-for(const y of [14,28,42]){const ring=new THREE.Mesh(new THREE.RingGeometry(RAD-3.5,RAD+6,48,1),mConc);ring.rotation.x=-Math.PI/2;ring.position.y=y;arch.add(ring);
-  const edge=new THREE.Mesh(new THREE.CylinderGeometry(RAD-3.5,RAD-3.5,1.4,48,1,true),mConc);edge.position.y=y-.7;arch.add(edge)}
-// outer wall
-const wall=new THREE.Mesh(new THREE.CylinderGeometry(RAD+6,RAD+6,60,48,1,true),new THREE.MeshStandardMaterial({map:conc,color:0x50555d,roughness:.95,side:THREE.BackSide}));wall.position.y=30;arch.add(wall);
-// steps around the centre
-for(let k=0;k<3;k++){const st=new THREE.Mesh(new THREE.CylinderGeometry(9-k*1.6,9.4-k*1.6,.35,64),mConc);st.position.y=.175+k*.35;st.receiveShadow=st.castShadow=true;arch.add(st)}
-// perforated ceiling lattice above the sculpture
-(function(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,512,512);
-  for(let i=0;i<32;i++)for(let j=0;j<32;j++){x.fillStyle=`rgba(255,248,236,${.55+Math.random()*.45})`;x.beginPath();x.arc(8+i*16,8+j*16,2.2,0,6.28);x.fill()}
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
-  const lat=new THREE.Mesh(new THREE.BoxGeometry(18,1.2,18),[mConc,mConc,mConc,new THREE.MeshStandardMaterial({color:0x111,emissive:0xffffff,emissiveMap:t,emissiveIntensity:1.6}),mConc,mConc]);
-  lat.position.y=30;arch.add(lat);
-  for(let i=0;i<4;i++){const cable=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,14),new THREE.MeshBasicMaterial({color:0x2a2f36}));cable.position.set((i%2?1:-1)*8,37,(i<2?1:-1)*8);arch.add(cable)}
-})();
-// light shaft
-const shaft=new THREE.Mesh(new THREE.CylinderGeometry(7,9,30,48,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
-  uniforms:{t:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'varying vec2 vUv;uniform float t;void main(){float a=smoothstep(0.,1.,vUv.y)*.055*(0.85+0.15*sin(vUv.x*40.+t));gl_FragColor=vec4(vec3(.75,.82,.95)*a,1.);}'}));
-shaft.position.y=15;S.add(shaft);
-// lights
-S.add(new THREE.HemisphereLight(0x8ea4c8,0x0a0a0c,.35));
-const key=new THREE.SpotLight(0xe8eefc,900,80,.42,.6,1.6);key.position.set(0,29,0);key.target.position.set(0,0,0);key.castShadow=true;key.shadow.mapSize.set(1024,1024);S.add(key,key.target);
-const moon=new THREE.DirectionalLight(0x6f86b0,.5);moon.position.set(-30,60,20);S.add(moon);
-
-/* ---------------- particle sculptures ---------------- */
-const COUNT = innerWidth < 820 ? 9000 : 16000;
-const rnd=(a=1)=>(Math.random()*2-1)*a;
-function sampleTri(a,b,c){let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}return [a[0]+(b[0]-a[0])*u+(c[0]-a[0])*v,a[1]+(b[1]-a[1])*u+(c[1]-a[1])*v,a[2]+(b[2]-a[2])*u+(c[2]-a[2])*v]}
-function shapeDiamond(n){ // round brilliant: table, crown, girdle, pavilion
-  const out=new Float32Array(n*3),K=16,R=4.2,T=2.3,cH=1.45,pH=-4.1;
-  const ring=(r,y,off=0)=>Array.from({length:K},(_,i)=>{const a=(i+off)/K*Math.PI*2;return[Math.cos(a)*r,y,Math.sin(a)*r]});
-  const top=ring(T,cH,.5),gir=ring(R,0),cul=[0,pH,0];const tris=[];
-  for(let i=0;i<K;i++){const j=(i+1)%K;tris.push([top[i],gir[i],gir[j]],[top[i],top[j],gir[j]],[gir[i],gir[j],cul],[[0,cH,0],top[i],top[j]])}
-  const area=t=>{const a=t[0],b=t[1],c=t[2],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];return Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])/2};
-  const ar=tris.map(area),tot=ar.reduce((a,b)=>a+b,0);
-  for(let k=0;k<n;k++){let r=Math.random()*tot,i=0;while(r>ar[i]){r-=ar[i];i++}
-    let p=sampleTri(...tris[i]);if(Math.random()<.25){const e=Math.random();const t=tris[i];p=[t[0][0]+(t[1][0]-t[0][0])*e,t[0][1]+(t[1][1]-t[0][1])*e,t[0][2]+(t[1][2]-t[0][2])*e]}
-    out.set([p[0]*1.1+rnd(.04),p[1]*1.1+6.6+rnd(.04),p[2]*1.1+rnd(.04)],k*3)}return out}
-function shapeAperture(n){ // lens barrel + aperture blades
-  const out=new Float32Array(n*3);
-  for(let k=0;k<n;k++){const r=Math.random();let x,y,z;
-    if(r<.42){const a=Math.random()*6.283,h=rnd(1.4);const R=4.3+(Math.abs(h)>1.2?.25:0);x=Math.cos(a)*R;y=Math.sin(a)*R;z=h}
-    else if(r<.62){const a=Math.random()*6.283,rr=3.4+Math.random()*.9;x=Math.cos(a)*rr;y=Math.sin(a)*rr;z=1.4}
-    else{const b=Math.floor(Math.random()*7),a0=b/7*6.283+.35,rr=Math.sqrt(Math.random())*3.4,a=a0+Math.random()*.9;const twist=.6*(1-rr/3.4);x=Math.cos(a+twist)*rr;y=Math.sin(a+twist)*rr;z=.2+b*.03+rnd(.03)}
-    out.set([x,y+5.3,z],k*3)}return out}
-function shapeBrowser(n){ // browser window with product grid
-  const out=new Float32Array(n*3),W=10,H=6.4;
-  for(let k=0;k<n;k++){const r=Math.random();let x,y;
-    if(r<.22){const e=Math.random()*2*(W+H);if(e<W){x=-W/2+e;y=H/2}else if(e<2*W){x=-W/2+e-W;y=-H/2}else if(e<2*W+H){x=-W/2;y=-H/2+e-2*W}else{x=W/2;y=-H/2+e-2*W-H}}
-    else if(r<.32){x=rnd(W/2);y=H/2-.7+rnd(.02)}
-    else if(r<.36){const d=Math.floor(Math.random()*3);x=-W/2+.4+d*.35+rnd(.08);y=H/2-.35+rnd(.08)}
-    else{const c=Math.floor(Math.random()*4),cw=(W-1.6)/4;const cx=-W/2+.8+c*(cw+.0)+cw/2;const inImg=Math.random()<.7;
-      x=cx+rnd(cw/2-.18);y=inImg?(.1+Math.random()*2.6):(-.4-Math.random()*1.4);if(!inImg&&Math.random()<.5)y=-.4-Math.floor(Math.random()*3)*.45}
-    out.set([x,y+5.2,rnd(.12)],k*3)}return out}
-function shapeBars(n){ // stacked dashboard bars + floor grid
-  const out=new Float32Array(n*3),B=[2.2,3.4,2.8,4.6,3.9,5.6,6.4],w=.9,gap=.55,X0=-(B.length*(w+gap))/2;
-  for(let k=0;k<n;k++){let x,y,z;if(Math.random()<.8){const b=Math.floor(Math.random()*B.length),h=B[b];const f=Math.random();
-      x=X0+b*(w+gap)+Math.random()*w;y=Math.random()*h;z=rnd(.6);const s=Math.floor(Math.random()*3);if(f<.25){y=Math.floor(Math.random()*4)/4*h}}
-    else{x=rnd(6);z=rnd(2.5);y=-.1;if(Math.random()<.5)x=Math.round(x*2)/2;else z=Math.round(z*2)/2}
-    out.set([x,y+1.6,z],k*3)}return out}
-const SHAPES=[shapeDiamond(COUNT),shapeAperture(COUNT),shapeBrowser(COUNT),shapeBars(COUNT)];
-const geo=new THREE.BufferGeometry();
-const pos=new Float32Array(COUNT*3),seed=new Float32Array(COUNT);for(let i=0;i<COUNT;i++)seed[i]=Math.random();
-geo.setAttribute('position',new THREE.BufferAttribute(SHAPES[0].slice(),3));
-geo.setAttribute('aFrom',new THREE.BufferAttribute(SHAPES[0].slice(),3));
-geo.setAttribute('aTo',new THREE.BufferAttribute(SHAPES[0].slice(),3));
-geo.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));
-const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-  uniforms:{uT:{value:1},uTime:{value:0},uPx:{value:R.getPixelRatio()},uHover:{value:0}},
-  vertexShader:`attribute vec3 aFrom;attribute vec3 aTo;attribute float aSeed;uniform float uT,uTime,uPx,uHover;varying float vA;varying float vS;
-  float ease(float t){return t<.5?4.*t*t*t:1.-pow(-2.*t+2.,3.)/2.;}
-  void main(){float d=aSeed*.45;float t=clamp((uT-d)/(1.-.45),0.,1.);float e=ease(t);
-    vec3 p=mix(aFrom,aTo,e);float burst=sin(e*3.14159);vec3 n=normalize(vec3(sin(aSeed*91.),cos(aSeed*47.),sin(aSeed*13.)));p+=n*burst*(2.2+aSeed*2.5);
-    p+=0.06*vec3(sin(uTime*.8+aSeed*40.),cos(uTime*.7+aSeed*30.),sin(uTime*.6+aSeed*20.));
-    vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
-    float sz=(0.9+aSeed*1.6)*(1.+uHover*.25);gl_PointSize=sz*uPx*(34./-mv.z);
-    vA=.55+.45*sin(uTime*2.+aSeed*60.);vS=aSeed;}`,
-  fragmentShader:`varying float vA;varying float vS;void main(){vec2 c=gl_PointCoord-.5;float r=length(c);if(r>.5)discard;float a=smoothstep(.5,.0,r);
-    vec3 col=mix(vec3(.55,.66,.86),vec3(.96,.97,1.),vS*vS);if(vS>.985)col=vec3(1.,.93,.78)*1.6;gl_FragColor=vec4(col*a*(.55+.45*vA),a);}`});
-const pts=new THREE.Points(geo,pm);const sculpt=new THREE.Group();sculpt.add(pts);S.add(sculpt);
-// floating dust
-(function(){const n=1400,g=new THREE.BufferGeometry(),a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([rnd(24),Math.random()*30,rnd(24)],i*3);g.setAttribute('position',new THREE.BufferAttribute(a,3));
-  const d=new THREE.Points(g,new THREE.PointsMaterial({color:0x9fb2d0,size:.05,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));d.name='dust';S.add(d)})();
-// soft floor glow under the sculpture
-const pool=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshBasicMaterial({color:0x5b78a8,transparent:true,opacity:.08,depthWrite:false,blending:THREE.AdditiveBlending}));pool.rotation.x=-Math.PI/2;pool.position.y=1.06;S.add(pool);
-
-/* ---------------- HUD + state ---------------- */
-const $=s=>document.querySelector(s);
-const idxEl=$('#idx'),ticks=$('#ticks');
-P.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=p.title;b.addEventListener('click',()=>go(i));idxEl.appendChild(b);const t=document.createElement('i');ticks.appendChild(t)});
-let cur=0,morphT=1,camA=0,camTarget=0,entered=false;
-function paintHud(){[...idxEl.querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('on',i===cur));[...ticks.children].forEach((t,i)=>t.classList.toggle('on',i===cur));
-  const card=$('#card');card.classList.add('swap');setTimeout(()=>{$('#title').innerHTML=P[cur].title;$('#kind').textContent=P[cur].kind;$('#line').textContent=P[cur].line;card.classList.remove('swap')},320)}
-function go(i){i=(i+N)%N;if(i===cur&&morphT>=1)return;const A=geo.attributes;
-  // start the morph from where particles are now
-  const from=A.aFrom.array,to=A.aTo.array;const e=Math.min(1,morphT);for(let k=0;k<from.length;k++)from[k]=from[k]+(to[k]-from[k])*e;
-  to.set(SHAPES[i]);A.aFrom.needsUpdate=A.aTo.needsUpdate=true;morphT=0;
-  camTarget+= ((i-cur+N)%N<=N/2? ((i-cur+N)%N): -((cur-i+N)%N))*0.55;
-  cur=i;paintHud()}
-$('#prev').addEventListener('click',()=>go(cur-1));$('#next').addEventListener('click',()=>go(cur+1));
-let wheelLock=0;addEventListener('wheel',e=>{if(!entered||document.querySelector('.page.open'))return;const now=performance.now();if(now<wheelLock)return;if(Math.abs(e.deltaY)<12)return;wheelLock=now+900;go(cur+(e.deltaY>0?1:-1))},{passive:true});
-addEventListener('keydown',e=>{if(document.querySelector('.page.open')){if(e.key==='Escape')closePages();return}if(!entered)return;
-  if(['ArrowDown','ArrowRight','j'].includes(e.key))go(cur+1);else if(['ArrowUp','ArrowLeft','k'].includes(e.key))go(cur-1);else if(e.key==='Enter')openProject(cur)});
-let tsx=null;addEventListener('touchstart',e=>{tsx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
-addEventListener('touchend',e=>{if(!tsx||!entered||document.querySelector('.page.open'))return;const dx=e.changedTouches[0].clientX-tsx[0],dy=e.changedTouches[0].clientY-tsx[1];if(Math.max(Math.abs(dx),Math.abs(dy))>50)go(cur+((Math.abs(dx)>Math.abs(dy)?-dx:dy)>0?1:-1));tsx=null},{passive:true});
-const mouse=new THREE.Vector2(0,0);addEventListener('pointermove',e=>{mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));$('#xy').textContent=`X ${(e.clientX/innerWidth).toFixed(3)} · Y ${(e.clientY/innerHeight).toFixed(3)}`});
-// clicking the sculpture opens the project
-const ray=new THREE.Raycaster();ray.params.Points.threshold=.4;
-cv.addEventListener('click',e=>{if(!entered)return;ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)),C);if(ray.intersectObject(pts).length)openProject(cur)});
-// clock
-const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-setInterval(()=>{$('#clock').textContent=fmt.format(new Date())},1000);$('#clock').textContent=fmt.format(new Date());
-
-/* ---------------- pages ---------------- */
-const mediaSrc={v:n=>`media/v/${n}.mp4`,p:n=>`media/p/${n}.jpg`,o:n=>`media/od/${n}.jpg`,s:n=>`media/site/${n}.jpg`};
-function fig(m){const [k,n,cap]=m;
-  if(k==='v')return `<figure class="m-v"><video src="${mediaSrc.v(n)}" poster="media/v/${n}.jpg" muted loop playsinline preload="none"></video><figcaption>${cap}</figcaption></figure>`;
-  if(k==='p')return `<figure class="m-p"><img src="${mediaSrc.p(n)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
-  if(k==='w'||k==='h')return `<figure class="m-${k} browser"><img src="${mediaSrc.s(n)}" alt="diamondsflash.com, ${cap}" loading="lazy"><figcaption style="color:#333;text-shadow:none">${cap}</figcaption></figure>`;
-  if(k==='o')return `<figure class="m-w"><img src="${mediaSrc.o(n)}" alt="DF Order Desk, ${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
-  if(k==='op')return `<figure class="m-sq" style="background:#fff;padding:18px"><img src="${mediaSrc.o(n)}" alt="DF Order Desk, ${cap}" loading="lazy"><figcaption style="color:#333;text-shadow:none">${cap}</figcaption></figure>`;
-  if(k==='om')return `<figure class="m-sq" style="background:#0d1117;padding:24px"><img src="${mediaSrc.o(n)}" alt="DF Order Desk on a phone" loading="lazy" style="border-radius:18px"><figcaption>${cap}</figcaption></figure>`;}
-const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
-function openProject(i){const p=P[i],nx=P[(i+1)%N];closePages(true);
-  $('#projIn').innerHTML=`<div class="ph-top"><div><span class="mono" style="color:var(--dim)">Project ${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')} · ${p.kind}</span><h2>${p.title}</h2></div>
-    <div><p class="hl">${p.headline}</p><p>${p.desc}</p>${p.url?`<div class="links"><a href="${p.url}" target="_blank" rel="noopener">Visit ${p.url.replace('https://','')} →</a></div>`:''}</div></div>
-    <div class="meta">${p.meta.map(m=>`<div><span class="mono">${m[0]}</span><span>${m[1]}</span></div>`).join('')}</div>
-    ${p.stats?`<div class="stats">${p.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`:''}
-    <div class="media">${p.media.map(fig).join('')}</div>
-    <div class="nextp"><span class="mono" style="color:var(--dim)">Next project</span><button type="button" id="nextBtn">${nx.title} →</button></div>`;
-  const pg=$('#proj');pg.scrollTop=0;pg.classList.add('open');pg.focus();
-  pg.querySelectorAll('video').forEach(v=>vo.observe(v));
-  $('#nextBtn').addEventListener('click',()=>{go(i+1);openProject((i+1)%N)})}
-function openAbout(){closePages(true);const a=$('#about');a.scrollTop=0;a.classList.add('open');a.focus()}
-function closePages(silent){document.querySelectorAll('.page.open').forEach(p=>{p.classList.remove('open');p.querySelectorAll('video').forEach(v=>{v.pause();vo.unobserve(v)})});
-  if(!silent)document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav==='work'))}
-$('#view').addEventListener('click',()=>openProject(cur));
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closePages()));
-document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.nav==='about'){openAbout();document.querySelectorAll('.tl [data-nav]').forEach(x=>x.classList.toggle('on',x.dataset.nav==='about'))}else closePages()}));
-
-/* ---------------- loader: hold to enter ---------------- */
-$('#sess').textContent='Session 0X'+Math.floor(Math.random()*0xffff).toString(16).toUpperCase().padStart(4,'0')+'-'+Math.floor(Math.random()*255).toString(16).toUpperCase();
-let holding=false,hold=0;const ring=$('#ring');
-const startH=e=>{if(entered)return;holding=true;if(e)e.preventDefault()},endH=()=>{holding=false};
-$('#hold').addEventListener('pointerdown',startH);addEventListener('pointerup',endH);addEventListener('pointercancel',endH);
-addEventListener('keydown',e=>{if(e.code==='Space'&&!entered){startH(e)}});addEventListener('keyup',e=>{if(e.code==='Space')endH()});
-function enter(){entered=true;$('#loader').classList.add('gone');$('#hud').classList.add('on');paintHud()}
-if(location.hash.includes('enter'))setTimeout(enter,50);
-
-/* ---------------- loop ---------------- */
-function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<820?58:42;C.updateProjectionMatrix();pm.uniforms.uPx.value=R.getPixelRatio()}
-addEventListener('resize',resize);resize();
-const clock=new THREE.Clock();let intro=0;
-function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
-  if(!entered){hold=Math.max(0,Math.min(1,hold+(holding?dt/1.1:-dt*1.5)));ring.style.strokeDashoffset=283*(1-hold);$('#pct').textContent=Math.round(hold*100)+'%';if(hold>=1)enter()}
-  intro=Math.min(1,intro+(entered?dt*.45:dt*.05));
-  if(morphT<1)morphT=Math.min(1,morphT+dt/1.8);pm.uniforms.uT.value=morphT;pm.uniforms.uTime.value=t;
-  camA+=(camTarget-camA)*Math.min(1,dt*2.2);
-  const ei=1-Math.pow(1-intro,3),rad=THREE.MathUtils.lerp(34,21.5,ei),hgt=THREE.MathUtils.lerp(16,6.4,ei);
-  const a=camA+mouse.x*.06,cx=Math.sin(a)*rad,cz=Math.cos(a)*rad;C.position.set(cx,hgt+mouse.y*.6,cz);const off=innerWidth<820?0:3.2;C.lookAt(Math.sin(a+Math.PI/2)*off*ei,5.8,Math.cos(a+Math.PI/2)*off*ei);
-  sculpt.rotation.y=-camA+Math.sin(t*.22)*.5+mouse.x*.3;sculpt.position.y=Math.sin(t*.6)*.12;
-  shaft.material.uniforms.t.value=t;S.getObjectByName('dust').rotation.y=t*.01;
-  // leader line from the sculpture to the title card
-  const L=$('#leader'),card=$('#card').getBoundingClientRect(),p=new THREE.Vector3(0,6,0).applyMatrix4(sculpt.matrixWorld).project(C);
-  const sx=(p.x+1)/2*innerWidth,sy=(1-p.y)/2*innerHeight,ex=card.left-16,ey=card.top+40;const dx=ex-sx,dy=ey-sy;
-  L.style.left=sx+'px';L.style.top=sy+'px';L.style.width=Math.max(0,Math.hypot(dx,dy))+'px';L.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;L.style.transformOrigin='left center';
-  R.render(S,C)}
-
-frame();
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      C-Chat Studio — Creative Marketing &amp; Technology in New York
+    </title>
+    <meta
+      name="description"
+      content="New York studio for social content, paid ads, Shopify websites and custom dashboards built around your business. Explore our work and compare packages."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="C-Chat Studio · New York" />
+    <meta property="og:description" content="Explore our work in social content, ads, websites and custom dashboards. Compare plans and request a quote." />
+    <meta property="og:image" content="https://alexch-code.github.io/alexnyein/studio/share.jpg" />
+    <meta property="og:image:alt" content="C-Chat Studio, New York. Social content, ads and websites." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="studio/cc.svg" />
+    <link
+      rel="preload"
+      href="studio/fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="studio/style.css" />
+    <script type="module" src="studio/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to work</a>
+    <header class="top">
+      <div class="bar">
+        <a class="brand" href="#home" aria-label="C-Chat Studio home"
+          ><img src="studio/cc.svg" width="49" height="49" alt="" /><span
+            >C-Chat Studio</span
+          ></a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#work">Work</a><a href="#services">Services</a
+          ><a href="#packages">Packages</a><a href="#about">About</a>
+        </nav>
+        <button class="btn top-contact" data-quote>
+          Get in touch <i aria-hidden="true" class="diagonal"></i>
+        </button>
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Open menu"
+        >
+          <i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="home" class="hero">
+        <div class="stars"></div>
+        <div class="intro">
+          <div class="eyebrow city">
+            <i></i> New York City <b>/</b> <time id="clock">Local time</time>
+          </div>
+          <h1>C-Chat Studio<span>.</span></h1>
+          <p>Content, ads, websites and custom dashboards.</p>
+          <div class="actions">
+            <a href="#work" class="btn primary"
+              >Explore work <span aria-hidden="true">↓</span></a
+            ><a href="#packages" class="btn">View packages</a>
+          </div>
+        </div>
+        <div class="planet" aria-hidden="true">
+          <div class="sky"><canvas id="globe"></canvas></div>
+        </div>
+        <div class="hero-base eyebrow">
+          <div>Creative marketing <b>+</b> Technology</div>
+          <button id="motion" aria-label="Pause animations">
+            <span aria-hidden="true">Ⅱ</span> <span>Pause motion</span>
+          </button>
+        </div>
+      </section>
+      <section id="work" class="wrap block">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow label">Selected work</p>
+            <h2>Diamonds Flash NYC</h2>
+          </div>
+          <p>
+            One New York jeweler, from the first Instagram view to the moment a
+            custom ring leaves the showroom.
+          </p>
+        </div>
+        <div class="showcase">
+          <div class="sculpture">
+            <div class="eyebrow counter"><span id="current">01</span> / 04</div>
+            <canvas id="sculpt" aria-hidden="true"></canvas>
+            <div class="platform"></div>
+            <div class="arrows">
+              <button id="prev" aria-label="Previous project">←</button
+              ><button id="next" aria-label="Next project">→</button>
+            </div>
+            <button class="mini-motion" aria-label="Pause animations">Ⅱ</button>
+          </div>
+          <div class="feature">
+            <div class="project-tabs" role="group" aria-label="Choose project">
+              <button aria-pressed="true">Content</button
+              ><button aria-pressed="false">Photo</button
+              ><button aria-pressed="false">Shopify</button
+              ><button aria-pressed="false">Order Desk</button>
+            </div>
+            <div aria-live="polite" id="summary"></div>
+            <button class="btn" id="view">
+              View project <i aria-hidden="true" class="diagonal"></i>
+            </button>
+          </div>
+        </div>
+        <div
+          class="results reveal"
+          aria-label="Diamonds Flash NYC Instagram results"
+        >
+          <div>
+            <strong>1.74M</strong>
+            <p>Instagram views in year one</p>
+          </div>
+          <div>
+            <strong>10.7×</strong>
+            <p>Views year over year</p>
+          </div>
+          <div>
+            <strong>31×</strong>
+            <p>Content interactions year over year</p>
+          </div>
+        </div>
+      </section>
+      <section id="services" class="wrap block">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow label">Services</p>
+            <div class="services-title">
+              <h2>What we do</h2>
+              <button id="service-motion" aria-label="Pause animations">
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <p>
+            Hire us for a Shopify store or a custom dashboard, or bring us in to
+            run your content and ads every month.
+          </p>
+        </div>
+        <div class="services">
+          <article class="reveal">
+            <video
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="studio/services/strategy.webp"
+              src="studio/services/strategy.mp4"
+              width="720"
+              height="480"
+              aria-hidden="true"
+              disablepictureinpicture
+            ></video>
+            <div>
+              <h3>Content Strategy & Calendar</h3>
+              <p>
+                A monthly plan that maps your business goals to post topics,
+                formats and publishing dates.
+              </p>
+            </div>
+          </article>
+          <article class="reveal">
+            <video
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="studio/services/copy.webp"
+              src="studio/services/copy.mp4"
+              width="720"
+              height="480"
+              aria-hidden="true"
+              disablepictureinpicture
+            ></video>
+            <div>
+              <h3>Ad Content Writing</h3>
+              <p>
+                Headlines, captions and calls to action that explain your offer
+                and give customers a reason to respond.
+              </p>
+            </div>
+          </article>
+          <article class="reveal">
+            <video
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="studio/services/design.webp"
+              src="studio/services/design.mp4"
+              width="720"
+              height="480"
+              aria-hidden="true"
+              disablepictureinpicture
+            ></video>
+            <div>
+              <h3>Social Media Design</h3>
+              <p>
+                Posts, stories and carousels designed around your products,
+                brand colors and type.
+              </p>
+            </div>
+          </article>
+          <article class="reveal">
+            <video
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="studio/services/ads.webp"
+              src="studio/services/ads.mp4"
+              width="720"
+              height="480"
+              aria-hidden="true"
+              disablepictureinpicture
+            ></video>
+            <div>
+              <h3>Paid Ads (Boosting)</h3>
+              <p>
+                Facebook and Instagram campaigns tailored to your audience,
+                location and budget, with reports on results.
+              </p>
+            </div>
+          </article>
+          <article class="reveal">
+            <video
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="studio/services/video.webp"
+              src="studio/services/video.mp4"
+              width="720"
+              height="480"
+              aria-hidden="true"
+              disablepictureinpicture
+            ></video>
+            <div>
+              <h3>Reels & Motion Video</h3>
+              <p>
+                Short edits of your footage with captions, animated titles and
+                transitions for Reels and TikTok.
+              </p>
+            </div>
+          </article>
+          <article class="reveal">
+            <video
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="studio/services/brand.webp"
+              src="studio/services/brand.mp4"
+              width="720"
+              height="480"
+              aria-hidden="true"
+              disablepictureinpicture
+            ></video>
+            <div>
+              <h3>Brand Logo & Brand Kit</h3>
+              <p>
+                A logo, color palette and font pairings, with a simple guide for
+                using them across your channels.
+              </p>
+            </div>
+          </article>
+          <article class="reveal">
+            <video
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="studio/services/pages.webp"
+              src="studio/services/pages.mp4"
+              width="720"
+              height="480"
+              aria-hidden="true"
+              disablepictureinpicture
+            ></video>
+            <div>
+              <h3>Page Setup & Management</h3>
+              <p>
+                Profile setup, cover design and links for new pages, plus
+                ongoing post scheduling with monthly plans.
+              </p>
+            </div>
+          </article>
+          <article class="reveal">
+            <video
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="studio/services/audit.webp"
+              src="studio/services/audit.mp4"
+              width="720"
+              height="480"
+              aria-hidden="true"
+              disablepictureinpicture
+            ></video>
+            <div>
+              <h3>Channel Audit & Training</h3>
+              <p>
+                A review of your channel, a written action plan and a one-hour
+                walkthrough for you or your team.
+              </p>
+            </div>
+          </article>
+        </div>
+        <div class="builds reveal" id="dashboards">
+          <div>
+            <p class="eyebrow label">Custom dashboards</p>
+            <h3>What does your team need to see?</h3>
+            <p>
+              We build around the way you work. Track stock across stores, see
+              who’s booked today or spot projects that need attention. Tell us
+              what you track and which tools you use for a custom quote.
+            </p>
+            <button class="btn primary" data-quote="dashboard">
+              Plan my dashboard <i aria-hidden="true" class="diagonal"></i>
+            </button>
+          </div>
+          <div class="sample">
+            <div class="segments" role="group" aria-label="Dashboard examples">
+              <button aria-pressed="true">Retail</button>
+              <button aria-pressed="false">Bookings</button>
+              <button aria-pressed="false">Projects</button>
+            </div>
+            <div class="sample-screen">
+              <div class="sample-header">
+                This week <span>Sample data</span>
+              </div>
+              <div id="metrics" aria-live="polite" aria-atomic="true"></div>
+              <svg viewBox="0 0 420 100" role="img">
+                <defs>
+                  <linearGradient id="area" x2="0" y2="1">
+                    <stop stop-color="#7ef2b8" stop-opacity=".4" />
+                    <stop offset="1" stop-color="#7ef2b8" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 20H420M0 55H420M0 90H420"
+                  fill="none"
+                  stroke="#ffffff24"
+                  stroke-dasharray="3 5"
+                />
+                <path id="area-fill" fill="url(#area)" />
+                <path
+                  id="trend"
+                  fill="none"
+                  stroke="#9fffd0"
+                  stroke-width="2.5"
+                />
+              </svg>
+              <div class="days" aria-hidden="true">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span
+                ><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="packages" class="block">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow label">Packages</p>
+              <h2>Monthly plans</h2>
+            </div>
+            <p>
+              Starting prices in USD. Ad spend and software subscriptions
+              are billed separately.
+            </p>
+          </div>
+          <div class="plans" id="plans"></div>
+          <div class="terms">
+            <h3>Included in every plan</h3>
+            <p>
+              We plan your calendar, write captions and schedule approved posts
+              on Instagram and Facebook. Each post counts once across both channels.
+              You get one round of revisions per monthly batch.
+            </p>
+            <details>
+              <summary>How do AI and automated replies work?</summary>
+              <p>
+                We can use AI to draft captions and reports. We review the
+                drafts and you approve posts before they go live. On Growth and
+                Full Digital, one keyword in an Instagram DM triggers a prewritten reply
+                with your link. Full Digital also includes up to five approved
+                answers in Shopify Inbox. Your team handles other questions.
+              </p>
+              <p>
+                We set up and maintain these replies on your connected accounts.
+                Custom AI chatbots, extra campaigns and additional shoots need a
+                separate quote.
+              </p>
+            </details>
+          </div>
+          <div class="terms next-steps">
+            <h3>How to get started</h3>
+            <p>
+              Choose a plan or service and email us your request. We’ll confirm
+              the work, timing and final price with you in writing. Once you
+              approve the quote, we’ll email an invoice with a secure payment link.
+            </p>
+          </div>
+          <h3 class="more">Individual services</h3>
+          <div id="extras"></div>
+        </div>
+      </section>
+      <section class="wrap block about" id="about">
+        <div class="reveal">
+          <p class="eyebrow label">About the studio</p>
+          <h2>Hi, I’m Nyein.</h2>
+        </div>
+        <div class="reveal">
+          <p>
+            I run C-Chat Studio in New York. I help businesses reach customers
+            through content and ads, build Shopify stores and design dashboards
+            around the daily work of each team.
+          </p>
+          <p>
+            The name C-Chat is a nod to the sound of the Burmese word
+            <span lang="my">ဆီချက်</span>. It’s a little piece of home in a New
+            York studio.
+          </p>
+          <a href="https://www.instagram.com/cchatstudio/" class="text-link"
+            >@cchatstudio <i aria-hidden="true" class="diagonal"></i
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <img src="studio/cc.svg" width="68" height="68" alt="C-Chat Studio" />
+        <h2>Let’s work together<span>.</span></h2>
+        <div class="actions">
+          <button class="btn primary" data-quote>
+            Free consultation
+            <i aria-hidden="true" class="diagonal"></i></button
+          ><a class="btn" href="mailto:cchatstudio.nyc@gmail.com"
+            >cchatstudio.nyc@gmail.com</a
+          >
+        </div>
+        <div class="credits">
+          Earth imagery from
+          <a
+            href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/"
+            >NASA Earth Observatory</a
+          >. Cloud texture adapted from
+          <a href="https://www.solarsystemscope.com/textures/"
+            >Solar System Scope</a
+          >
+          under
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        </div>
+        <div class="bottom eyebrow">
+          <span>© C-Chat Studio</span><a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="project" aria-labelledby="project-title">
+      <button class="close" aria-label="Close project">×</button>
+      <div class="project-inner"></div>
+    </dialog>
+    <dialog id="quote" aria-labelledby="quote-title">
+      <button class="close" aria-label="Close quote">×</button>
+      <form>
+        <p class="eyebrow label">C-Chat Studio</p>
+        <h2 id="quote-title">Plan your project</h2>
+        <p>Leave the options blank for a free consultation.</p>
+        <label
+          >Monthly package<select id="plan">
+            <option value="">No monthly package</option>
+          </select></label
+        >
+        <p id="plan-summary" hidden></p>
+        <fieldset>
+          <legend>Individual services</legend>
+          <div id="options"></div>
+        </fieldset>
+        <label for="brief">Project details</label>
+        <span id="dashboard-hint" hidden
+          >What kind of business do you run? What do you track today, and
+          where?</span
+        ><textarea
+          id="brief"
+          rows="3"
+          maxlength="650"
+          placeholder="What do you need, and when?"
+        ></textarea>
+        <div class="total">
+          <span>Starting estimate · USD</span
+          ><strong id="total" aria-live="polite">Free</strong>
+        </div>
+        <p class="excluded">Ad spend and software subscriptions are separate.</p>
+        <div class="actions">
+          <a class="btn primary" id="email"
+            >Open email draft <i aria-hidden="true" class="diagonal"></i></a
+          ><button class="btn" type="button" id="copy">Copy request</button>
+        </div>
+        <p id="message" role="status">
+          Send the draft to cchatstudio.nyc@gmail.com. We’ll confirm your quote
+          before invoicing you. No payment is taken here.
+        </p>
+        <textarea
+          id="manual"
+          hidden
+          readonly
+          aria-label="Copy this request manually"
+        ></textarea>
+      </form>
+    </dialog>
+    <noscript
+      >Contact C-Chat Studio at cchatstudio.nyc@gmail.com for a quote. Turn on
+      JavaScript to browse projects and customize a package.</noscript
+    >
+  </body>
 </html>

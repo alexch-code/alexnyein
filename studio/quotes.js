@@ -1,0 +1,199 @@
+const meta = "Management of 1 Meta campaign with 2 ad variations";
+const instagram = "1 automated Instagram DM reply with a booking or inquiry link";
+const plans = [
+  [
+    "Essentials",
+    1200,
+    "Keep your pages active with photos you already have.",
+    [
+      "8 image or carousel posts",
+      "Branded designs using your photos",
+      "Captions and a monthly calendar",
+      "Instagram and Facebook scheduling",
+      "Monthly performance report",
+    ],
+  ],
+  [
+    "Growth",
+    2400,
+    "Turn your footage into Reels and bring inquiries into your inbox.",
+    [
+      "12 posts total, including 4 Reels",
+      "Editing from footage you supply",
+      meta,
+      instagram,
+      "Monthly content and ad report",
+    ],
+  ],
+  [
+    "Full Digital",
+    4500,
+    "Get fresh product photos and video for social and Shopify.",
+    [
+      "16 posts total, including 6 Reels",
+      "1 two-hour product shoot in NYC",
+      meta,
+      instagram,
+      "Up to 4 Shopify product page edits",
+      "Up to 5 instant answers in Shopify Inbox",
+      "Monthly content, ad and store review",
+    ],
+  ],
+];
+const extras = [
+  ["audit", "Channel audit", 500, "A channel review and a 90-day action plan."],
+  [
+    "store",
+    "Shopify website",
+    1500,
+    "Store design, product navigation and setup.",
+  ],
+  [
+    "chatbot",
+    "Custom AI chatbot",
+    null,
+    "Answer common questions from approved content and route complex requests to your team.",
+  ],
+  [
+    "dashboard",
+    "Custom dashboard",
+    null,
+    "Track orders, appointments or projects in one place, built around your team.",
+  ],
+];
+const money = (n) =>
+  n.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  });
+const extraPrice = (id, cost) =>
+  cost === null ? "By quote" : (id === "store" ? "From " : "") + money(cost);
+const $ = (selector) => document.querySelector(selector);
+export function setupQuotes() {
+  const dialog = $("#quote"),
+    form = dialog.querySelector("form"),
+    plan = $("#plan"),
+    notes = $("#brief");
+  $("#plans").innerHTML = plans
+    .map(
+      ([name, cost, desc, features], i) => `
+    <article class="${i === 1 ? "popular" : ""}"><h3>${name}</h3>${i === 1 ? "<small>Recommended</small>" : ""}
+    <p>${desc}</p><div class="rate"><strong>${money(cost)}</strong> / month</div>
+    <ul>${features.map((text) => "<li>" + text + "</li>").join("")}</ul>
+    <button data-quote="${name}" class="btn ${i === 1 ? "primary" : ""}">Choose ${name} <i aria-hidden="true" class="diagonal"></i></button></article>`,
+    )
+    .join("");
+  $("#extras").innerHTML = extras
+    .map(
+      ([id, name, cost, desc]) =>
+        `<button data-quote="${id}"><b>${name}</b><span>${desc}</span><strong>${extraPrice(id, cost)}</strong><i>+</i></button>`,
+    )
+    .join("");
+  for (const [name, cost] of plans)
+    plan.add(new Option(name + " · " + money(cost) + "/month", name));
+  $("#options").innerHTML = extras
+    .map(
+      ([id, name, cost]) =>
+        `<label><input type="checkbox" value="${id}">${name}<span>${extraPrice(id, cost)}</span></label>`,
+    )
+    .join("");
+  const checks = Array.from(form.querySelectorAll("input"));
+  let request = "";
+  function update() {
+    const monthlyPlan = plans.find(([name]) => name === plan.value);
+    const selected = extras.filter(([id]) =>
+      checks.some((box) => box.value === id && box.checked),
+    );
+    const custom = selected.filter(([, , cost]) => cost === null);
+    const dashboard = custom.some(([id]) => id === "dashboard");
+    const chatbot = custom.some(([id]) => id === "chatbot");
+    const summary = $("#plan-summary");
+    summary.hidden = !monthlyPlan;
+    summary.textContent = monthlyPlan
+      ? monthlyPlan[3].join(" · ")
+      : "";
+    $("#dashboard-hint").hidden = !dashboard;
+    if (dashboard) notes.setAttribute("aria-describedby", "dashboard-hint");
+    else notes.removeAttribute("aria-describedby");
+    notes.placeholder = dashboard
+      ? "For example, we manage bookings across two locations in spreadsheets."
+      : chatbot
+        ? "Where should the bot reply, and when should your team take over?"
+        : "What do you need, and when?";
+    const monthly = monthlyPlan?.[1];
+    const once = selected.reduce((sum, [, , cost]) => sum + (cost ?? 0), 0);
+    const totals = [
+      monthly && money(monthly) + "/month",
+      once && money(once) + " one-time",
+    ]
+      .filter(Boolean)
+      .join(" + ");
+    const items = [plan.value, ...selected.map(([, name]) => name)]
+      .filter(Boolean)
+      .join(", ");
+    const subject = items
+      ? "Quote request — " + items
+      : "Free consultation request";
+    const body = [
+      "Hi C-Chat Studio,",
+      items
+        ? "I’d like a quote for " + items + "."
+        : "I’d like a free consultation.",
+      monthlyPlan && monthlyPlan[3].join(" · "),
+      totals && "Starting estimate in USD — " + totals,
+      (monthlyPlan || chatbot) &&
+        "Ad spend and software subscriptions are separate.",
+      chatbot &&
+        "Please quote the custom AI chatbot separately.",
+      dashboard &&
+        "Please quote the dashboard separately based on my workflow.",
+      notes.value.trim(),
+      items
+        ? "Please confirm the scope, timeline and final price for my approval."
+        : "When are you available to talk?",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    request = subject + "\n\n" + body;
+    $("#total").textContent = custom.length
+      ? totals
+        ? totals + " + " + custom.map(([id]) => id).join(" and ") + " by quote"
+        : "Custom quote"
+      : totals || "Free";
+    $("#email").href =
+      "mailto:cchatstudio.nyc@gmail.com?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(body);
+    $("#copy").textContent = "Copy request";
+    $("#manual").hidden = true;
+  }
+  function open(key) {
+    form.reset();
+    plan.value = plans.some(([name]) => name === key) ? key : "";
+    checks.forEach((box) => (box.checked = box.value === key));
+    if (key === "photo")
+      notes.value = "I’d like a quote for product photography and video.";
+    update();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  form.oninput = update;
+  form.onsubmit = (e) => e.preventDefault();
+  document
+    .querySelectorAll("[data-quote]")
+    .forEach((button) => (button.onclick = () => open(button.dataset.quote)));
+  $("#copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(request);
+      $("#copy").textContent = "Copied";
+    } catch {
+      const field = $("#manual");
+      field.hidden = false;
+      field.value = request;
+      field.select();
+    }
+  };
+  return open;
+}
