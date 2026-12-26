@@ -1,7 +1,7 @@
 // Public identifiers only. Empty settings make no requests.
 (() => {
   const cloudflareSiteToken = "";
-  const gaMeasurementId = "";
+  const gaMeasurementId = "G-WD6PQM0ZHD";
   if (!["cchatstudio.com", "www.cchatstudio.com"].includes(location.hostname)) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
 
