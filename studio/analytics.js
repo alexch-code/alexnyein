@@ -1,6 +1,6 @@
 // Public identifiers only. Empty settings make no requests.
 (() => {
-  const cloudflareSiteToken = "";
+  const cloudflareSiteToken = "dabe0a2018594229add698abfef67e76";
   const gaMeasurementId = "G-WD6PQM0ZHD";
   if (!["cchatstudio.com", "www.cchatstudio.com"].includes(location.hostname)) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
@@ -9,7 +9,7 @@
     const script = document.createElement("script");
     script.src = "https://static.cloudflareinsights.com/beacon.min.js";
     script.setAttribute("data-cf-beacon", JSON.stringify({ token: cloudflareSiteToken }));
-    script.defer = true;
+    script.type = "module";
     document.head.append(script);
   }
   if (!/^G-[A-Z0-9]{6,16}$/.test(gaMeasurementId)) return;
