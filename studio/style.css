@@ -537,23 +537,23 @@ footer h2 span {
   font-size: 18px;
   max-width: 36ch;
 }
-.results {
+.work-summary {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 58px;
+  gap: 20px;
+  margin: 46px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.results > div {
+.work-summary > * {
   border-left: 1px solid var(--line);
   padding: 0 20px;
 }
-.results strong {
-  font-size: clamp(42px, 5vw, 72px);
-  font-weight: 250;
-  line-height: 1;
-  letter-spacing: -0.05em;
+.work-summary h3 {
+  font-size: clamp(26px, 2.6vw, 42px);
+  font-weight: 350;
 }
-.results p {
+.work-summary p {
   margin-top: 10px;
   font-size: 15px;
 }
@@ -909,6 +909,7 @@ dialog {
   padding: 0;
   max-height: 91dvh;
   overscroll-behavior: contain;
+  scroll-padding-block: 60px 12px;
 }
 dialog::backdrop {
   background: #030204dd;
@@ -934,12 +935,8 @@ dialog::backdrop {
   max-width: 70ch;
   margin: 25px 0;
 }
-.project-inner .results {
+.project-inner .work-summary {
   margin: 28px 0;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
-.project-inner strong {
-  font-size: 44px;
 }
 .gallery {
   display: grid;
@@ -990,8 +987,23 @@ figcaption {
   backdrop-filter: blur(30px);
   border-radius: 24px;
 }
+#quote[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#quote .close {
+  position: absolute;
+  right: 12px;
+  margin: 0;
+}
+#quote .label {
+  margin: 24px 64px 16px 28px;
+}
 form {
-  padding: 28px;
+  overflow-y: auto;
+  scroll-padding-block: 10px;
+  padding: 10px 28px 28px;
 }
 form h2 {
   font-size: 34px;
@@ -1016,6 +1028,10 @@ legend {
   border: 0;
   padding: 0;
 }
+fieldset {
+  min-width: 0;
+  margin-inline: 0;
+}
 fieldset label {
   display: flex;
   align-items: center;
@@ -1025,10 +1041,12 @@ fieldset label {
   cursor: pointer;
 }
 fieldset label span {
+  text-align: right;
   margin-left: auto;
   color: var(--green);
 }
 input {
+  flex-shrink: 0;
   accent-color: #a82441;
   width: 18px;
   height: 18px;
@@ -1061,16 +1079,32 @@ textarea[hidden] {
   color: var(--green);
   font-size: 16px;
 }
+#send-help {
+  margin-top: 18px;
+}
+#send-help a,
+.next-steps a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 form .actions {
-  margin: 20px 0 14px;
+  margin: 16px 0 0;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 form .btn {
-  flex: 1;
+  flex: 1 0 auto;
+  gap: 8px;
   padding: 0 10px;
 }
 #message {
-  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: var(--green);
   text-align: center;
+}
+#message:not(:empty) {
+  margin-top: 14px;
 }
 @media (min-width: 851px) and (max-width: 1100px) {
   .plans article {
@@ -1269,19 +1303,15 @@ form .btn {
     width: 40px;
     height: 40px;
   }
-  .results {
-    margin-top: 35px;
-    gap: 8px;
+  .work-summary {
+    margin-top: 32px;
+    grid-template-columns: 1fr;
   }
-  .results > div {
-    padding: 0 0 0 9px;
+  .work-summary > * {
+    padding-inline: 16px;
   }
-  .results strong {
-    font-size: clamp(29px, 8vw, 44px);
-    font-weight: 350;
-  }
-  .results p {
-    font-size: 12px;
+  .work-summary p {
+    margin-top: 5px;
   }
   .services {
     grid-template-columns: 1fr;
@@ -1344,22 +1374,17 @@ form .btn {
   .gallery.macro {
     grid-template-columns: 1fr;
   }
-  .project-inner .results {
-    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
-    gap: 10px;
-  }
-  .project-inner strong {
-    font-size: 28px;
-  }
-  .project-inner .label,
-  .project-inner .results p {
+  .project-inner .label {
     font-size: 12px;
   }
   .case-links {
     gap: 25px;
   }
+  #quote .label {
+    margin-left: 16px;
+  }
   form {
-    padding: 20px 16px;
+    padding: 10px 16px 20px;
   }
   form .btn {
     font-size: 13px;
@@ -1370,8 +1395,11 @@ form .btn {
   fieldset label {
     font-size: 14px;
   }
-  form .actions {
-    flex-wrap: wrap;
+}
+@media (max-width: 520px) {
+  form .btn {
+    flex-basis: 100%;
+    font-size: 15px;
   }
 }
 @media (max-width: 375px) {

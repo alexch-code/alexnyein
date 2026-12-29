@@ -211,14 +211,9 @@ const projects = [
     type: "Instagram & Facebook",
     cover: "media/v/IMG_2753.jpg",
     intro:
-      "Short videos of real pieces and customer requests, filmed on the showroom floor.",
+      "We turned questions at the jewelry counter into short Instagram and Facebook videos.",
     story:
-      "We shot loose stones, rings and watches in 4K on a phone under one desk light. Same-day edits let us answer questions from the counter with a close-up customers could share.",
-    stats: [
-      ["1.74M", "Instagram views in year one"],
-      ["10.7×", "Year-over-year views"],
-      ["31×", "Year-over-year interactions"],
-    ],
+      "How does a marquise cut look next to an oval or a pear? We filmed the stones on a phone under a single desk light in the showroom. We edited the clips the same day so the team could answer customer questions with a close-up of the actual piece.",
     videos: [2753, 2758, 2751],
     captions: ["Marquise", "Oval", "Pear"],
     url: "https://www.instagram.com/diamondsflashnyc/",
@@ -255,8 +250,7 @@ const projects = [
     intro:
       "The shop, custom jewelry service and showroom appointments in one Shopify store.",
     story:
-      "We built a diamond selector and ring builder that connect to live inventory. A supplier feed keeps the watch catalog in sync, and visitors can book a showroom appointment when they want a closer look.",
-    stats: [["590+", "Watches synced from the supplier"]],
+      "Some shoppers want to choose a stone online. Others want to see it in person. We connected the diamond selector and ring builder to live inventory and added showroom booking to the Shopify store. A separate supplier feed keeps the watch catalog in sync.",
     images: ["home", "custom", "watches", "product"].map((id, i) => [
       "media/site/" + id + ".jpg",
       ["Storefront", "Custom jewelry", "Watch catalog", "Product details"][i],
@@ -267,18 +261,16 @@ const projects = [
   {
     title: "Order Desk",
     type: "Custom software",
-    cover: "media/od/board.jpg",
     intro:
       "A custom order tracker for jewelers, from stone selection through delivery.",
     story:
-      "We built a shared view of each order, its production stage, deposits and shipping. The team can prepare invoices and appraisal certificates without retyping the order. Screens show demo data.",
+      "A custom ring goes through design, casting and setting before it ships. We built Order Desk so the team can check the production stage, prepare documents and track delivery from the same order record.",
     inquiry: "Plan a dashboard for my business",
     quoteKey: "dashboard",
-    images: [
-      ["media/od/board.jpg", "Order dashboard"],
-      ["media/od/order.jpg", "Order details"],
-      ["media/od/invoice-editor.jpg", "Invoice editor"],
-      ["media/od/mobile.jpg", "Mobile view"],
+    steps: [
+      ["Design", "Record the stone selection and follow the CAD design."],
+      ["Production", "Track the piece through casting and setting."],
+      ["Delivery", "Use the order details for invoices and appraisal certificates, then track shipping."],
     ],
   },
 ];
@@ -295,8 +287,11 @@ function choose(i) {
   );
   const p = projects[index];
   $("#current").textContent = "0" + (index + 1);
+  const cover = p.cover
+    ? `<img src="${p.cover}" width="110" height="76" alt="">`
+    : "";
   $("#summary").innerHTML =
-    `<img src="${p.cover}" width="110" height="76" alt=""><div class="eyebrow">${p.type}</div><h3>${p.title}</h3><p>${p.intro}</p>`;
+    `${cover}<div class="eyebrow">${p.type}</div><h3>${p.title}</h3><p>${p.intro}</p>`;
 }
 tabs.forEach((button, i) => (button.onclick = () => choose(i)));
 $("#prev").onclick = () => choose(index - 1);
@@ -315,12 +310,9 @@ $("#sculpt").addEventListener("touchend", (e) => {
 choose(0);
 function openProject() {
   const p = projects[index];
-  const stats =
-    p.stats
-      ?.map(
-        ([value, text]) => `<div><strong>${value}</strong><p>${text}</p></div>`,
-      )
-      .join("") || "";
+  const steps = p.steps
+    ?.map(([title, detail]) => `<li><h3>${title}</h3><p>${detail}</p></li>`)
+    .join("");
   const videos =
     p.videos
       ?.map(
@@ -337,8 +329,9 @@ function openProject() {
       .join("") || "";
   inner.innerHTML = `<p class="eyebrow label">Diamonds Flash NYC / 0${index + 1}</p>
   <h2 id="project-title">${p.title}</h2><p>${p.story}</p>
-  ${stats ? '<div class="results">' + stats + "</div>" : ""}
-  <div class="gallery ${p.videos ? "macro" : ""}">${videos}${images}</div>
+  ${steps
+    ? `<ol class="work-summary" aria-label="Order workflow">${steps}</ol>`
+    : `<div class="gallery ${p.videos ? "macro" : ""}">${videos}${images}</div>`}
   <div class="case-links">${p.url ? `<a class="text-link" href="${p.url}" target="_blank" rel="noopener">${p.link} <i aria-hidden="true" class="diagonal"></i></a>` : '<button class="text-link" id="ask">' + p.inquiry + ' <i aria-hidden="true" class="diagonal"></i></button>'}
   <button class="btn" id="advance">Next project →</button></div>`;
   if ($("#ask"))
@@ -361,7 +354,10 @@ function openProject() {
     }),
   );
 }
-dialog.onclose = () => inner.replaceChildren();
+dialog.onclose = () => {
+  // A queued close event can arrive after the visitor reopens a project.
+  if (!dialog.open) inner.replaceChildren();
+};
 $("#view").onclick = openProject;
 earth($("#globe"), motion).catch(() => {
   /* The hero has a local still background. */

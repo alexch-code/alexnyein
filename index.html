@@ -88,8 +88,8 @@
             <h2>Diamonds Flash NYC</h2>
           </div>
           <p>
-            One New York jeweler, from the first Instagram view to the moment a
-            custom ring leaves the showroom.
+            For this New York jeweler, we filmed pieces in the showroom,
+            built the Shopify store and created a tool for tracking custom orders.
           </p>
         </div>
         <div class="showcase">
@@ -116,21 +116,18 @@
             </button>
           </div>
         </div>
-        <div
-          class="results reveal"
-          aria-label="Diamonds Flash NYC Instagram results"
-        >
+        <div class="work-summary reveal">
           <div>
-            <strong>1.74M</strong>
-            <p>Instagram views in year one</p>
+            <h3>Content</h3>
+            <p>Close-ups show how each stone catches the light as it turns.</p>
           </div>
           <div>
-            <strong>10.7×</strong>
-            <p>Views year over year</p>
+            <h3>Store</h3>
+            <p>Shoppers can build a ring online or book a showroom visit.</p>
           </div>
           <div>
-            <strong>31×</strong>
-            <p>Content interactions year over year</p>
+            <h3>Orders</h3>
+            <p>The team can follow a piece from design through delivery.</p>
           </div>
         </div>
       </section>
@@ -389,9 +386,10 @@
           <div class="terms">
             <h3>Included in every plan</h3>
             <p>
-              We plan your calendar, write captions and schedule approved posts
-              on Instagram and Facebook. Each post counts once across both channels.
-              You get one round of revisions per monthly batch.
+              We plan the calendar, write captions and schedule posts on
+              Instagram and Facebook after you approve them. A post shared on
+              both channels counts once. Reels count toward the monthly total.
+              Each monthly batch includes one round of revisions.
             </p>
             <details>
               <summary>How do AI and automated replies work?</summary>
@@ -404,17 +402,26 @@
               </p>
               <p>
                 We set up and maintain these replies on your connected accounts.
-                Custom AI chatbots, extra campaigns and additional shoots need a
-                separate quote.
               </p>
             </details>
+          </div>
+          <div class="terms">
+            <h3>Quoted separately</h3>
+            <p>
+              Custom dashboards, AI chatbots, extra campaigns and additional
+              shoots need a separate quote. We ask for your written approval
+              before doing extra work.
+            </p>
           </div>
           <div class="terms next-steps">
             <h3>How to get started</h3>
             <p>
-              Choose a plan or service and email us your request. We’ll confirm
-              the work, timing and final price with you in writing. Once you
-              approve the quote, we’ll email an invoice with a secure payment link.
+              Choose a plan or email
+              <a class="text-link" href="mailto:cchatstudio.nyc@gmail.com">cchatstudio.nyc@gmail.com</a>.
+              An estimate doesn’t reserve a date or start billing. We’ll confirm
+              scope, timing, final price and all remaining terms in a written
+              quote. Once you approve it, we’ll email an invoice with a secure
+              payment link.
             </p>
           </div>
           <h3 class="more">Individual services</h3>
@@ -476,12 +483,15 @@
       <button class="close" aria-label="Close project">×</button>
       <div class="project-inner"></div>
     </dialog>
-    <dialog id="quote" aria-labelledby="quote-title">
+    <dialog id="quote" aria-labelledby="quote-title" aria-describedby="quote-intro">
       <button class="close" aria-label="Close quote">×</button>
+      <p class="eyebrow label">C-Chat Studio</p>
       <form>
-        <p class="eyebrow label">C-Chat Studio</p>
         <h2 id="quote-title">Plan your project</h2>
-        <p>Leave the options blank for a free consultation.</p>
+        <p id="quote-intro">
+          Leave the options blank for a free consultation. This form prepares
+          a draft. It doesn’t send an inquiry or take payment.
+        </p>
         <label
           >Monthly package<select id="plan">
             <option value="">No monthly package</option>
@@ -507,15 +517,19 @@
           ><strong id="total" aria-live="polite">Free</strong>
         </div>
         <p class="excluded">Ad spend and software subscriptions are separate.</p>
-        <div class="actions">
-          <a class="btn primary" id="email"
-            >Open email draft <i aria-hidden="true" class="diagonal"></i></a
-          ><button class="btn" type="button" id="copy">Copy request</button>
-        </div>
-        <p id="message" role="status">
-          Send the draft to cchatstudio.nyc@gmail.com. We’ll confirm your quote
-          before invoicing you. No payment is taken here.
+        <p id="send-help">
+          Open a draft in your email app or Gmail, or copy the request into
+          your own email. Review it and press Send to reach
+          <a class="text-link" id="recipient" href="mailto:cchatstudio.nyc@gmail.com">cchatstudio.nyc@gmail.com</a>.
         </p>
+        <div class="actions" role="group" aria-label="Prepare your email" aria-describedby="send-help">
+          <a class="btn primary" id="email">Open email draft</a>
+          <a class="btn" id="gmail" target="_blank" rel="noopener noreferrer"
+            aria-label="Open in Gmail (new tab)">Open in Gmail
+            <i aria-hidden="true" class="diagonal"></i></a>
+          <button class="btn" type="button" id="copy">Copy request</button>
+        </div>
+        <p id="message" role="status"></p>
         <textarea
           id="manual"
           hidden

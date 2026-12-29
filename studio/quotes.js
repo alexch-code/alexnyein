@@ -16,7 +16,7 @@ const plans = [
   [
     "Growth",
     2400,
-    "Turn your footage into Reels and bring inquiries into your inbox.",
+    "We edit your footage into Reels and manage a Meta campaign.",
     [
       "12 posts total, including 4 Reels",
       "Editing from footage you supply",
@@ -41,7 +41,12 @@ const plans = [
   ],
 ];
 const extras = [
-  ["audit", "Channel audit", 500, "A channel review and a 90-day action plan."],
+  [
+    "audit",
+    "Channel audit",
+    500,
+    "A channel review, a written 90-day action plan and a one-hour walkthrough.",
+  ],
   [
     "store",
     "Shopify website",
@@ -68,7 +73,9 @@ const money = (n) =>
     maximumFractionDigits: 0,
   });
 const extraPrice = (id, cost) =>
-  cost === null ? "By quote" : (id === "store" ? "From " : "") + money(cost);
+  cost === null
+    ? "By quote"
+    : (id === "store" ? "From " : "") + money(cost) + " one-time";
 const $ = (selector) => document.querySelector(selector);
 export function setupQuotes() {
   const dialog = $("#quote"),
@@ -99,6 +106,10 @@ export function setupQuotes() {
     )
     .join("");
   const checks = Array.from(form.querySelectorAll("input"));
+  const address = $("#recipient");
+  const recipient = address.textContent.trim();
+  const message = $("#message");
+  const manual = $("#manual");
   let request = "";
   function update() {
     const monthlyPlan = plans.find(([name]) => name === plan.value);
@@ -161,13 +172,18 @@ export function setupQuotes() {
         ? totals + " + " + custom.map(([id]) => id).join(" and ") + " by quote"
         : "Custom quote"
       : totals || "Free";
-    $("#email").href =
-      "mailto:cchatstudio.nyc@gmail.com?subject=" +
-      encodeURIComponent(subject) +
-      "&body=" +
-      encodeURIComponent(body);
+    const encodedSubject = encodeURIComponent(subject);
+    const encodedBody = encodeURIComponent(body);
+    address.href =
+      `mailto:${recipient}?subject=${encodedSubject}&body=${encodedBody}`;
+    $("#email").href = address.href;
+    $("#gmail").href =
+      "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+      encodeURIComponent(recipient) + `&su=${encodedSubject}&body=${encodedBody}`;
     $("#copy").textContent = "Copy request";
-    $("#manual").hidden = true;
+    message.textContent = "";
+    manual.hidden = true;
+    manual.value = "";
   }
   function open(key) {
     form.reset();
@@ -177,7 +193,7 @@ export function setupQuotes() {
       notes.value = "I’d like a quote for product photography and video.";
     update();
     dialog.showModal();
-    dialog.scrollTop = 0;
+    form.scrollTop = 0;
   }
   form.oninput = update;
   form.onsubmit = (e) => e.preventDefault();
@@ -185,14 +201,22 @@ export function setupQuotes() {
     .querySelectorAll("[data-quote]")
     .forEach((button) => (button.onclick = () => open(button.dataset.quote)));
   $("#copy").onclick = async () => {
+    const current = request;
     try {
-      await navigator.clipboard.writeText(request);
+      await navigator.clipboard.writeText(current);
+      if (!dialog.open || request !== current) return;
       $("#copy").textContent = "Copied";
+      message.textContent =
+        `Request copied. Paste it into an email and send it to ${recipient}.`;
+      manual.hidden = true;
     } catch {
-      const field = $("#manual");
-      field.hidden = false;
-      field.value = request;
-      field.select();
+      if (!dialog.open || request !== current) return;
+      message.textContent =
+        "Copy the selected text below, then paste it into your email.";
+      manual.hidden = false;
+      manual.value = current;
+      manual.focus();
+      manual.select();
     }
   };
   return open;
