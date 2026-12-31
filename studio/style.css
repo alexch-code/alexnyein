@@ -15,7 +15,7 @@
   --muted: #bcb7bd;
   --line: #fff2ee29;
   --red: #eb8990;
-  --green: #aedbc5;
+  --accent: #e0dcd6;
   --wine: #931833;
   --black: #09090b;
   --glass-edge:
@@ -67,7 +67,7 @@ a {
 }
 a:hover,
 button:hover {
-  color: var(--green);
+  color: var(--accent);
 }
 button {
   padding: 0;
@@ -75,7 +75,7 @@ button {
   background: none;
 }
 :focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 /* Keep keyboard feedback on the destination title, even for tall sections. */
@@ -83,7 +83,7 @@ section[tabindex="-1"]:focus-visible {
   outline: none;
 }
 section[tabindex="-1"]:focus-visible h2 {
-  text-decoration: underline 2px var(--green);
+  text-decoration: underline 2px var(--accent);
   text-underline-offset: 0.14em;
 }
 ::selection {
@@ -283,7 +283,7 @@ video {
   background:
     radial-gradient(ellipse at 80% 35%, #56222c48, transparent 57%),
     radial-gradient(ellipse at 12% 68%, #301a225c, transparent 52%),
-    linear-gradient(150deg, #07070a 12%, #120f13 62%, #0c1110);
+    linear-gradient(150deg, #07070a 12%, #120f13 62%, #101011);
 }
 .stars {
   position: absolute;
@@ -308,8 +308,8 @@ video {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 12px #65ffaa82;
+  background: var(--accent);
+  box-shadow: 0 0 10px #fff5e870;
 }
 .city b,
 .hero-base b {
@@ -356,7 +356,7 @@ footer h2 span {
   left: 50%;
   transform: translateX(-50%);
   height: 183%;
-  filter: saturate(0.46);
+  filter: grayscale(1);
   background: url(nyc-maroon.webp) center / 100% 100% no-repeat;
   mask-image: linear-gradient(transparent, #000 33%);
 }
@@ -414,7 +414,7 @@ footer h2 span {
   margin-bottom: 44px;
 }
 .label {
-  color: var(--green);
+  color: var(--accent);
   margin-bottom: 19px;
   font-size: 13px;
   letter-spacing: 0.11em;
@@ -626,6 +626,10 @@ footer h2 span {
     inset 0 1px 1px #fff7,
     inset 0 -1px 1px #fff2;
 }
+.services article video,
+.services article img {
+  filter: grayscale(1);
+}
 .services article video {
   width: 100%;
   height: auto;
@@ -672,7 +676,7 @@ footer h2 span {
   margin-top: 24px;
   background:
     var(--shine),
-    radial-gradient(ellipse at 85% 100%, #21312e, transparent 50%),
+    radial-gradient(ellipse at 85% 100%, #302e2c, transparent 50%),
     radial-gradient(ellipse at 8% 10%, #35252d, transparent 63%), #100d11;
 }
 .builds h3 {
@@ -745,7 +749,13 @@ footer h2 span {
   letter-spacing: -0.04em;
 }
 #metrics div:first-child strong {
-  color: var(--green);
+  color: var(--accent);
+}
+#area stop {
+  stop-color: var(--accent);
+}
+#trend {
+  stroke: var(--accent);
 }
 .sample-screen svg {
   display: block;
@@ -760,7 +770,7 @@ footer h2 span {
   margin: 4px 0 8px;
 }
 .text-link {
-  color: var(--green);
+  color: var(--accent);
   font-weight: 500;
 }
 .text-link:hover {
@@ -822,7 +832,7 @@ footer h2 span {
 }
 .plans li:before {
   content: "✓";
-  color: var(--green);
+  color: var(--accent);
 }
 .plans .btn {
   margin-top: auto;
@@ -841,7 +851,7 @@ footer h2 span {
   grid-column: 2;
 }
 .terms summary {
-  color: var(--green);
+  color: var(--accent);
   cursor: pointer;
 }
 .terms details p {
@@ -870,7 +880,7 @@ footer h2 span {
 }
 #extras strong,
 #extras i {
-  color: var(--green);
+  color: var(--accent);
   font-style: normal;
   font-weight: 500;
 }
@@ -1061,7 +1071,7 @@ fieldset label {
 fieldset label span {
   text-align: right;
   margin-left: auto;
-  color: var(--green);
+  color: var(--accent);
 }
 input {
   flex-shrink: 0;
@@ -1094,7 +1104,7 @@ textarea[hidden] {
   font-size: 14px;
 }
 .total strong {
-  color: var(--green);
+  color: var(--accent);
   font-size: 16px;
 }
 #send-help {
@@ -1118,7 +1128,7 @@ form .btn {
 }
 #message {
   overflow-wrap: anywhere;
-  color: var(--green);
+  color: var(--accent);
   text-align: center;
 }
 #message:not(:empty) {
