@@ -620,10 +620,6 @@ footer h2 span {
   border: 1px solid #ffffff33;
   box-shadow: var(--glass-edge);
 }
-.services article video,
-.services article img {
-  filter: grayscale(1) contrast(1.65) brightness(1.12);
-}
 .services article video {
   width: 100%;
   height: auto;
