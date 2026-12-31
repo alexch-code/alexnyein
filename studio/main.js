@@ -76,18 +76,23 @@ tick();
 setInterval(tick, 1000);
 
 const menu = $("#menu"),
-  nav = $("#nav");
+  nav = $("#nav"),
+  compact = matchMedia("(max-width: 850px)");
 function toggleMenu(open) {
+  if (nav.classList.contains("open") === open) return;
   menu.setAttribute("aria-expanded", String(open));
   menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   nav.classList.toggle("open", open);
+  if (open) nav.scrollTop = 0;
 }
 menu.onclick = () => toggleMenu(!nav.classList.contains("open"));
-document.addEventListener("click", (e) => {
-  if (!menu.contains(e.target)) toggleMenu(false);
-});
-document.addEventListener("focusin", (e) => {
-  if (!e.target.closest(".top")) toggleMenu(false);
+function dismissOutside(e) {
+  if (!menu.contains(e.target) && !nav.contains(e.target)) toggleMenu(false);
+}
+document.addEventListener("click", dismissOutside);
+document.addEventListener("focusin", dismissOutside);
+nav.addEventListener("click", (e) => {
+  if (e.target.closest("a")) toggleMenu(false);
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && nav.classList.contains("open")) {
@@ -97,15 +102,28 @@ document.addEventListener("keydown", (e) => {
 });
 const anchors = $$("#nav a");
 const sections = anchors.map((a) => $(a.hash));
+compact.addEventListener("change", () => {
+  toggleMenu(false);
+  if (compact.matches && nav.contains(document.activeElement)) menu.focus();
+  else if (!compact.matches && document.activeElement === menu)
+    (nav.querySelector("[aria-current]") || anchors[0]).focus();
+});
+let current;
 function onScroll() {
   $(".top").classList.toggle("solid", scrollY > 25);
   const active = sections.findLastIndex(
     (section) => section.getBoundingClientRect().top <= innerHeight * 0.42,
   );
-  anchors.forEach((a, i) => a.classList.toggle("active", active === i));
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  const next = atEnd ? anchors.at(-1) : anchors[active];
+  if (next === current) return;
+  current?.removeAttribute("aria-current");
+  current = next;
+  current?.setAttribute("aria-current", "location");
 }
 onScroll();
 addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
 if (window.IntersectionObserver) {
   const reveal = new IntersectionObserver((entries) => {
     for (const e of entries) {

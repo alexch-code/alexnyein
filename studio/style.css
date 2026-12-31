@@ -78,6 +78,14 @@ button {
   outline: 2px solid var(--green);
   outline-offset: 4px;
 }
+/* Keep keyboard feedback on the destination title, even for tall sections. */
+section[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+section[tabindex="-1"]:focus-visible h2 {
+  text-decoration: underline 2px var(--green);
+  text-underline-offset: 0.14em;
+}
 ::selection {
   background: var(--wine);
   color: white;
@@ -130,7 +138,7 @@ video {
 }
 .skip {
   position: fixed;
-  z-index: 40;
+  z-index: 1002;
   top: -100px;
   left: 10px;
   padding: 14px;
@@ -203,11 +211,21 @@ video {
   font-size: 13px;
 }
 .top nav a {
-  padding: 10px clamp(10px, 1.4vw, 28px);
+  padding: 13px clamp(10px, 1.4vw, 28px);
   border-radius: 24px;
   position: relative;
 }
-.top nav a.active,
+.top nav a:focus-visible {
+  outline-offset: -2px;
+}
+.top nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: auto 38% 5px;
+  height: 2px;
+  background: var(--red);
+}
+.top nav a[aria-current],
 .top nav a:hover {
   color: white;
   background: #ffffff15;
@@ -1155,7 +1173,8 @@ form .btn {
     gap: 6px;
     width: 44px;
     height: 44px;
-    margin: 0 -10px 0 10px;
+    margin: 0 10px 0 auto;
+    flex-shrink: 0;
   }
   #menu i {
     display: block;
@@ -1169,8 +1188,9 @@ form .btn {
   [aria-expanded="true"] i:last-child {
     transform: translateY(-3.75px) rotate(-45deg);
   }
-  .top-contact {
-    margin-left: auto;
+  .top:has(nav.open) {
+    z-index: 1001;
+    background: #141114;
   }
   .bar {
     height: 76px;
@@ -1181,13 +1201,61 @@ form .btn {
     align-items: stretch;
     gap: 0;
     top: 100%;
-    background: var(--shine), #110d11ef;
-    padding: 8px;
-    border-radius: 24px;
-    width: 94%;
+    width: 100%;
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #141114;
+    padding: 0 5% 12px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 20px 32px #0004;
+    font: 400 22px/1.2 Geist, Arial, sans-serif;
+    letter-spacing: -0.035em;
+    text-transform: none;
   }
   .top nav a {
-    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 8px;
+    border-radius: 0;
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+  }
+  .top nav a::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    color: var(--muted);
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    background: linear-gradient(45deg, transparent 45%, currentColor 46% 54%, transparent 55%);
+  }
+  .top nav a[aria-current]::before {
+    inset: 20% auto 20% 0;
+    width: 2px;
+    height: auto;
+  }
+  @media (max-height: 360px) {
+    .top nav a {
+      padding-block: 10px;
+      font-size: 19px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.still) .top nav.open a {
+      animation: menu-entry 180ms ease-out var(--delay, 0ms) backwards;
+    }
+    .top nav a:nth-child(2) { --delay: 30ms; }
+    .top nav a:nth-child(3) { --delay: 60ms; }
+    .top nav a:nth-child(4) { --delay: 90ms; }
+    .top nav.open:focus-within a { --delay: -180ms; }
+    @keyframes menu-entry {
+      from { opacity: 0.6; transform: translateY(-6px); }
+    }
   }
   .section-head {
     align-items: start;
@@ -1252,7 +1320,7 @@ form .btn {
   }
   .top-contact {
     font-size: 13px;
-    height: 37px;
+    height: 44px;
     gap: 7px;
     padding: 0 12px;
   }
@@ -1409,6 +1477,9 @@ form .btn {
   .top-contact {
     padding: 0 9px;
   }
+  .top-contact i {
+    display: none;
+  }
   .btn {
     font-size: 13px;
   }
@@ -1443,6 +1514,14 @@ form .btn {
   }
   .planet {
     margin-top: 28px;
+  }
+}
+/* Keep the consent controls and fixed header reachable in landscape. */
+@media (max-height: 440px) {
+  aside[aria-label="Optional website analytics"] {
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
