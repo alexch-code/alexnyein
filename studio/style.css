@@ -17,7 +17,7 @@
   --red: #eb8990;
   --accent: #e0dcd6;
   --wine: #931833;
-  --black: #09090b;
+  --black: #000;
   --glass-edge:
     inset 0 1px 1px #ffffff60, inset 1px 0 1px #ffffff1f,
     inset 0 -1px 1px #fff3, 0 8px 22px #0003;
@@ -586,7 +586,6 @@ footer h2 span {
   gap: 18px;
 }
 
-.services article,
 .plans article,
 .builds,
 .sample-screen {
@@ -595,11 +594,16 @@ footer h2 span {
   border-radius: 24px;
   overflow: hidden;
 }
+#services, #services .section-head > p, #services .label {
+  color: #fff;
+}
 .services article {
   display: flex;
   flex-direction: column;
-  position: relative;
-  background: #151519;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid #ffffff45;
+  border-radius: 22px;
 }
 .services-title {
   display: flex;
@@ -616,19 +620,9 @@ footer h2 span {
   border: 1px solid #ffffff33;
   box-shadow: var(--glass-edge);
 }
-.services article::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  border-radius: inherit;
-  box-shadow:
-    inset 0 1px 1px #fff7,
-    inset 0 -1px 1px #fff2;
-}
 .services article video,
 .services article img {
-  filter: grayscale(1);
+  filter: grayscale(1) contrast(1.65) brightness(1.12);
 }
 .services article video {
   width: 100%;
@@ -639,21 +633,19 @@ footer h2 span {
 }
 .services article div {
   flex: 1;
-  position: relative;
-  padding: 22px;
-  margin-top: -12px;
-  border-radius: 21px 21px 0 0;
-  box-shadow: inset 0 1px 1px #ffffff50;
-  background: var(--shine), #0d0d10ee;
-  backdrop-filter: blur(24px) saturate(165%);
+  margin: 0 21px;
+  padding: 20px 0 24px;
+  border-top: 1px solid #ffffff40;
 }
 .services article p {
-  color: #d2cdd0;
+  color: #fff;
+  font-weight: 350;
 }
 .services h3 {
   font-size: 21px;
   line-height: 1.15;
-  margin-bottom: 13px;
+  margin-bottom: 10px;
+  font-weight: 550;
   text-wrap: balance;
 }
 .services p,
@@ -1414,9 +1406,6 @@ form .btn {
   .days {
     font-size: 11px;
   }
-  .services article div {
-    padding: 21px;
-  }
   .feature {
     padding: 20px 15px 26px;
   }
@@ -1612,7 +1601,6 @@ form .btn {
   .top.solid,
   .top nav,
   .top nav.open,
-  .services article div,
   .plans article,
   #quote,
   .sample-screen {
