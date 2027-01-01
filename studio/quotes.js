@@ -61,9 +61,9 @@ const extras = [
   ],
   [
     "dashboard",
-    "Custom dashboard",
+    "Custom CRM & business software",
     null,
-    "Track orders, appointments or projects in one place, built around your team.",
+    "Customer relationship management (CRM) and order tracking in one dashboard.",
   ],
 ];
 const money = (n) =>
@@ -128,7 +128,7 @@ export function setupQuotes() {
     if (dashboard) notes.setAttribute("aria-describedby", "dashboard-hint");
     else notes.removeAttribute("aria-describedby");
     notes.placeholder = dashboard
-      ? "For example, we manage bookings across two locations in spreadsheets."
+      ? "We use a spreadsheet and need quote reminders."
       : chatbot
         ? "Where should the bot reply, and when should your team take over?"
         : "What do you need, and when?";
@@ -153,12 +153,12 @@ export function setupQuotes() {
         : "I’d like a free consultation.",
       monthlyPlan && monthlyPlan[3].join(" · "),
       totals && "Starting estimate in USD — " + totals,
-      (monthlyPlan || chatbot) &&
+      (monthlyPlan || chatbot || dashboard) &&
         "Ad spend and software subscriptions are separate.",
       chatbot &&
         "Please quote the custom AI chatbot separately.",
       dashboard &&
-        "Please quote the dashboard separately based on my workflow.",
+        "Please quote the software separately based on our workflow.",
       notes.value.trim(),
       items
         ? "Please confirm the scope, timeline and final price for my approval."
@@ -167,9 +167,12 @@ export function setupQuotes() {
       .filter(Boolean)
       .join("\n\n");
     request = subject + "\n\n" + body;
+    const byQuote = custom
+      .map(([id]) => id === "dashboard" ? "software" : id)
+      .join(" and ");
     $("#total").textContent = custom.length
       ? totals
-        ? totals + " + " + custom.map(([id]) => id).join(" and ") + " by quote"
+        ? totals + " + " + byQuote + " by quote"
         : "Custom quote"
       : totals || "Free";
     const encodedSubject = encodeURIComponent(subject);

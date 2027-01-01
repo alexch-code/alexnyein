@@ -597,6 +597,12 @@ footer h2 span {
 #services, #services .section-head > p, #services .label {
   color: #fff;
 }
+#services .section-head .text-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 4px;
+}
 .services article {
   display: flex;
   flex-direction: column;
@@ -657,6 +663,7 @@ footer h2 span {
 }
 .builds {
   display: grid;
+  scroll-margin-top: 24px;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 6%;
@@ -689,10 +696,12 @@ footer h2 span {
   width: fit-content;
   padding: 4px;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   margin: 0 auto 16px;
 }
 .segments button {
-  padding: 9px clamp(11px, 1.45vw, 28px);
+  padding: 9px clamp(9px, 1.12vw, 22px);
   font-size: 14px;
   border-radius: 32px;
 }
@@ -745,10 +754,53 @@ footer h2 span {
 #trend {
   stroke: var(--accent);
 }
-.sample-screen svg {
+#dashboard-example svg {
   display: block;
   width: 100%;
   margin: 14px 0 6px;
+}
+.workflow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.workflow li {
+  display: flex;
+  gap: 14px;
+  position: relative;
+}
+.workflow li + li {
+  margin-top: 18px;
+}
+.workflow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: -14px;
+  left: 17px;
+  border-left: 1px solid #ffffff38;
+}
+.workflow svg {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  color: #ffb1bc;
+  background: #93183345;
+  border: 1px solid #eb899050;
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.workflow strong {
+  font-weight: 550;
+}
+.workflow p {
+  font-size: 14px;
+  line-height: 1.45;
 }
 #dashboard-hint:not([hidden]) {
   display: block;
@@ -1060,6 +1112,9 @@ fieldset label span {
   text-align: right;
   margin-left: auto;
   color: var(--accent);
+}
+fieldset label:has(input[value="dashboard"]) span {
+  white-space: nowrap;
 }
 input {
   flex-shrink: 0;
@@ -1391,7 +1446,7 @@ form .btn {
   }
   .segments button {
     font-size: 13px;
-    padding: 10px;
+    padding: 10px 8px;
   }
   #metrics {
     font-size: 12px;
@@ -1466,6 +1521,10 @@ form .btn {
   }
 }
 @media (max-width: 375px) {
+  .segments button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
   .brand {
     font-size: 14px;
   }

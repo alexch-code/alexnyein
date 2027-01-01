@@ -1,6 +1,6 @@
 import { sculpture } from "./sculpture.js";
 import { earth } from "./earth.js";
-import { setupQuotes } from "./quotes.js";
+import { setupQuotes } from "./quotes.js?crm=1";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -164,6 +164,7 @@ const quote = setupQuotes();
 
 // Only sample figures are displayed here. Nothing in this view connects to client data.
 const examples = [
+  null, // The CRM workflow is static HTML, without sample metrics.
   {
     metrics: [
       ["Sales", "$8,540"],
@@ -191,10 +192,14 @@ const examples = [
 ];
 const examplesNav = $$(".segments button");
 function showExample(index) {
-  const { metrics, daily } = examples[index];
   examplesNav.forEach((button, i) =>
     button.setAttribute("aria-pressed", String(i === index)),
   );
+  const example = examples[index];
+  $("#crm-example").hidden = Boolean(example);
+  $("#dashboard-example").hidden = !example;
+  if (!example) return;
+  const { metrics, daily } = example;
   $("#metrics").innerHTML = metrics
     .map(([label, value]) => `<div>${label}<strong>${value}</strong></div>`)
     .join("");
@@ -207,15 +212,15 @@ function showExample(index) {
   }
   $("#trend").setAttribute("d", line);
   $("#area-fill").setAttribute("d", line + " V100 H0 Z");
+  const chart = $("#dashboard-example svg");
   if (motion.active) {
-    const chart = $(".sample-screen svg");
     chart.getAnimations().forEach((animation) => animation.cancel());
     chart.animate(
       [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
       { duration: 600, easing: "ease-out" },
     );
   }
-  $(".sample-screen svg").setAttribute(
+  chart.setAttribute(
     "aria-label",
     metrics[0][0] + " from Monday to Sunday: " + daily.join(", "),
   );
@@ -283,7 +288,7 @@ const projects = [
       "A custom order tracker for jewelers, from stone selection through delivery.",
     story:
       "A custom ring goes through design, casting and setting before it ships. We built Order Desk so the team can check the production stage, prepare documents and track delivery from the same order record.",
-    inquiry: "Plan a dashboard for my business",
+    inquiry: "Plan my order management system",
     quoteKey: "dashboard",
     steps: [
       ["Design", "Record the stone selection and follow the CAD design."],
